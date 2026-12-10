@@ -1,0 +1,34 @@
+:root{color-scheme:light;--ink:#202c2b;--muted:#536763;--paper:#f4f1e9;--white:#fffcf5;--line:#c9d0c7;--teal:#154f48;--gold:#f0b96e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+.mast{min-height:70px;display:flex;align-items:center;gap:24px;padding:8px max(24px,calc((100vw - 1240px)/2));background:#142c29;color:#fbf2df;border-bottom:4px solid var(--gold)}
+.mast a:last-child{margin-left:auto;white-space:nowrap;font-size:.87rem}
+.brand{font-size:1.32rem;font-weight:780;text-decoration:none;white-space:nowrap;letter-spacing:.07em}
+.pinmark{display:inline-grid;place-items:center;background:var(--gold);border-radius:4px;color:#1d2723;width:32px;height:32px}
+main{max-width:1280px;margin:auto;padding:24px 20px 40px}
+h1,h2,h3,p{margin:0} h1{font-size:1.7rem;margin-bottom:14px} h2{font-size:1.08rem;letter-spacing:.035em} h3{font-size:.91rem;margin-bottom:7px}
+.slot-pair,.bench-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.slot,.controls,.results,#cabinet{border:1px solid var(--line);background:var(--white);border-radius:8px;min-width:0;padding:16px}
+.slot{border-top:4px solid #327065;background:linear-gradient(180deg,#e1ebe3,var(--white) 45%)}
+.slot:nth-child(2){border-top-color:#9a5f28;background:linear-gradient(180deg,#f5e8d4,var(--white) 45%)}
+.slot-head,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.slot-head span,.idle,label{color:var(--muted)}
+.slot-controls,form,.buttons,#artifact-buttons{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.slot-controls{align-items:center} label{display:grid;gap:4px;font-size:.82rem;min-width:0}
+.slot-controls label,.section-head label{display:flex;align-items:center;gap:8px}
+.controls>form,.control-group{margin-top:12px}.control-group{padding-top:12px;border-top:1px solid var(--line)}
+label.grow{flex:1;min-width:min(220px,100%)} .pulses label{flex:1;min-width:110px}
+button,input,select{font:inherit;padding:7px 10px;border:1px solid #a3b4a8;border-radius:4px;background:#fffdf7;color:var(--ink);max-width:100%}
+input{width:100%;font-family:var(--mono)}input[type=number]{width:7ch}.file-label{padding:7px 10px;border:1px dashed #82998c;border-radius:4px;cursor:pointer;position:relative}.file-label input{opacity:0;position:absolute;inset:0;cursor:pointer;max-width:100%;padding:0}
+button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover,.file-label:hover{border-color:var(--teal);background:#e7f0e8}
+.primary{color:#fff;background:var(--teal);border-color:var(--teal)}.primary:hover{background:#22685a}
+:focus-visible,.file-label:focus-within{outline:2px solid #956226;outline-offset:2px}
+.loaded{margin-top:12px;overflow-wrap:anywhere;font-size:.88rem;font-family:var(--mono)}
+.results{background:#1c3732;color:#eff6ed;border-color:#1c3732;min-height:285px}
+.results .section-head{padding-bottom:10px;border-bottom:1px solid #5c756b}.results .idle{color:#d4e5d9}.results output{border:1px solid #88a99a;padding:3px 9px;border-radius:4px;font-size:.8rem}.results output[data-error]{border-color:var(--gold);color:#ffda9a}
+#result{overflow:auto;max-height:410px;overflow-wrap:anywhere} #result dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px} #result dt{color:#c2d9ca;font-size:.84rem} #result dd{margin:0;font-family:var(--mono);font-size:.87rem} #result pre{white-space:pre-wrap;font:inherit;margin:.35rem 0}#result details{margin:8px 0}
+#artifact-buttons{margin-top:14px} [hidden]{display:none!important}
+#recent{margin-top:14px} #recent .receipt{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;font-family:var(--mono);font-size:.83rem;margin:5px 0}
+@media(max-width:780px){.bench-grid{grid-template-columns:1fr}.mast{gap:10px}.slot-controls{align-items:start;flex-direction:column}}
+@media(max-width:520px){main{padding:14px 10px}.slot-pair{grid-template-columns:1fr}.mast{padding-inline:12px;font-size:.83rem}.slot-controls{flex-direction:row;align-items:center}}

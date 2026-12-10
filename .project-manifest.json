@@ -1,0 +1,324 @@
+{
+  "name": "孔列 · Boreline",
+  "slug": "boreline",
+  "project_shape": "fullstack",
+  "project_domain": "系统与存储",
+  "project_subdirection": "畸形字节流对抗编解码",
+  "description": "夹具针位双射的合成字片制作、接收、对照和登记工位",
+  "primary_interface": "中文 HTML 工位与 Python HTTP",
+  "modules": [
+    {
+      "id": "transport",
+      "name": "工位请求",
+      "owns": "固定长度接收、响应映射及静态工作台",
+      "paths": [
+        "boreline/server.py",
+        "boreline/intake.py",
+        "boreline/reply.py",
+        "boreline/assets.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "envelope",
+      "name": "字片外封",
+      "owns": "外封尺寸、尾签及字节身份",
+      "paths": [
+        "boreline/frame.py",
+        "boreline/limits.py",
+        "boreline/faults.py"
+      ]
+    },
+    {
+      "id": "representation",
+      "name": "两代编解码",
+      "owns": "代际分派、最短整数及内层拒绝位置",
+      "paths": [
+        "boreline/codec.py",
+        "boreline/dense.py",
+        "boreline/sparse.py",
+        "boreline/varword.py"
+      ]
+    },
+    {
+      "id": "wiring",
+      "name": "接线模型",
+      "owns": "双射、接线身份、逆向及接线环",
+      "paths": [
+        "boreline/model.py",
+        "boreline/topology.py"
+      ]
+    },
+    {
+      "id": "trace",
+      "name": "针位查找",
+      "owns": "单端入口及反向针号解释",
+      "paths": [
+        "boreline/trace.py"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "相对对照",
+      "owns": "原件同异和相对错位环",
+      "paths": [
+        "boreline/compare.py"
+      ]
+    },
+    {
+      "id": "derive",
+      "name": "成品推导",
+      "owns": "有序串接、两端互换、同义换版",
+      "paths": [
+        "boreline/derive.py"
+      ]
+    },
+    {
+      "id": "cabinet",
+      "name": "字片柜",
+      "owns": "原件回执、幂等登记与跨重启取回",
+      "paths": [
+        "boreline/cabinet.py"
+      ]
+    },
+    {
+      "id": "bench",
+      "name": "台架对读",
+      "owns": "成组读数校验与缺失和额外信号",
+      "paths": [
+        "boreline/pulse.py"
+      ]
+    },
+    {
+      "id": "browser",
+      "name": "浏览器工作位",
+      "owns": "双位字片、拒绝展示及成品接回",
+      "paths": [
+        "web/index.html",
+        "web/workbench.js",
+        "web/slot.js",
+        "web/operations.js",
+        "web/bench.js",
+        "web/network.js",
+        "web/artifact.js",
+        "web/present.js",
+        "web/workbench.css"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "mint",
+      "name": "制片",
+      "entry": "POST /boreline/api/mint",
+      "success": "复读成合法字片且保留接线身份",
+      "failure": "重复输出被拒绝",
+      "module_ids": [
+        "transport",
+        "representation",
+        "wiring",
+        "envelope"
+      ],
+      "steps": [
+        "核对双射",
+        "按代编码",
+        "核验成品"
+      ],
+      "verification": "python3 -m boreline.walkthrough mint"
+    },
+    {
+      "id": "inspect",
+      "name": "核验",
+      "entry": "POST /boreline/api/inspect",
+      "success": "返回代号、尺寸、两重身份",
+      "failure": "尾签或合法尾签下的内层错误拒绝",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring"
+      ],
+      "steps": [
+        "打开外封",
+        "验证内层",
+        "显示摘要"
+      ],
+      "verification": "python3 -m boreline.walkthrough inspect"
+    },
+    {
+      "id": "trace",
+      "name": "追针",
+      "entry": "POST /boreline/api/trace",
+      "success": "查询两个端点得到不同定向结果",
+      "failure": "超出针位拒绝",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "trace"
+      ],
+      "steps": [
+        "核验字片",
+        "选定端点",
+        "回传另一端"
+      ],
+      "verification": "python3 -m boreline.walkthrough trace"
+    },
+    {
+      "id": "compare",
+      "name": "对照",
+      "entry": "POST /boreline/api/compare",
+      "success": "接线等价与相对错位环可分别解释",
+      "failure": "不同针位数拒绝",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "compare"
+      ],
+      "steps": [
+        "核验两片",
+        "对照原件与接线",
+        "解释相对环"
+      ],
+      "verification": "python3 -m boreline.walkthrough compare"
+    },
+    {
+      "id": "cascade",
+      "name": "串接",
+      "entry": "POST /boreline/api/cascade",
+      "success": "按顺序生成成品及来源摘要",
+      "failure": "右片损坏时无成品",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "derive"
+      ],
+      "steps": [
+        "核左位",
+        "核右位",
+        "生成并复读"
+      ],
+      "verification": "python3 -m boreline.walkthrough cascade"
+    },
+    {
+      "id": "reverse",
+      "name": "反向",
+      "entry": "POST /boreline/api/reverse",
+      "success": "两次反向可返回原环列字片",
+      "failure": "外封不完整拒绝",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "derive"
+      ],
+      "steps": [
+        "核验",
+        "互换两端",
+        "生成成品"
+      ],
+      "verification": "python3 -m boreline.walkthrough reverse"
+    },
+    {
+      "id": "recode",
+      "name": "换版",
+      "entry": "POST /boreline/api/recode",
+      "success": "换代后接线身份相同",
+      "failure": "截断整数拒绝",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "derive"
+      ],
+      "steps": [
+        "核验来源",
+        "切换代号",
+        "核验同义成品"
+      ],
+      "verification": "python3 -m boreline.walkthrough recode"
+    },
+    {
+      "id": "shelve",
+      "name": "登记",
+      "entry": "POST /boreline/api/shelve",
+      "success": "同一原件重试得到同回执",
+      "failure": "畸形内层不写柜",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "cabinet"
+      ],
+      "steps": [
+        "核验",
+        "单事务登记",
+        "返回回执"
+      ],
+      "verification": "python3 -m boreline.walkthrough shelve"
+    },
+    {
+      "id": "fetch",
+      "name": "取回",
+      "entry": "POST /boreline/api/fetch",
+      "success": "新进程可按回执取回确切字节",
+      "failure": "未知回执返回 404",
+      "module_ids": [
+        "transport",
+        "cabinet",
+        "representation",
+        "wiring",
+        "envelope"
+      ],
+      "steps": [
+        "核对回执",
+        "读原件",
+        "复验字节"
+      ],
+      "verification": "python3 -m boreline.walkthrough fetch"
+    },
+    {
+      "id": "bench",
+      "name": "台架核对",
+      "entry": "POST /boreline/api/bench",
+      "success": "逐轮展示预期、缺失和额外",
+      "failure": "轮内重复拒绝",
+      "module_ids": [
+        "transport",
+        "representation",
+        "wiring",
+        "envelope",
+        "bench"
+      ],
+      "steps": [
+        "接受字片",
+        "检查轮次",
+        "对读信号"
+      ],
+      "verification": "python3 -m boreline.walkthrough bench"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "framing",
+      "bounded_integer",
+      "canonical_encoding",
+      "bijection",
+      "directional_composition",
+      "byte_identity",
+      "semantic_identity",
+      "atomic_deposit",
+      "exact_retrieval",
+      "set_observation",
+      "structured_refusal"
+    ]
+  }
+}

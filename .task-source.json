@@ -1,0 +1,2784 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "畸形字节流对抗编解码",
+  "supported_task_types": [
+    "功能开发",
+    "代码重构",
+    "功能优化",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "制片、相对环、台架与原件柜提供四种不同新能力的接口。",
+      "source_anchors": [
+        "boreline/operations.py",
+        "boreline/model.py",
+        "boreline/pulse.py",
+        "boreline/cabinet.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "目前运行观察符合字片契约，未核实适宜入题的实际缺陷。",
+      "source_anchors": [
+        "boreline/walkthrough.py",
+        "boreline/codec.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "多入口实用完整原件核验，分段阅读契约有真实的职责整合目标。",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py",
+        "boreline/intake.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "已有相对环、串接与逐轮读数作为确定的旧行为。",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/derive.py",
+        "boreline/pulse.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "标准库和两代格式已能并存，尚无已确认的外部迁移目标或兼容约束。",
+      "source_anchors": [
+        "boreline/codec.py",
+        "boreline/server.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "可从实有的外封、尾签与内层优先级构造独立验收，本轮未分配。",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/sparse.py",
+        "boreline/walkthrough.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "格式手册、真实响应和两代样片支持独立接入交接。",
+      "source_anchors": [
+        "boreline/examples.py",
+        "boreline/codec.py",
+        "boreline/frame.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "换代能测量不同接线下的实际体积与保持的身份，能作台架发放决策。",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "完整传输和内层拒收有不同运行证据，本轮分析位用于技术讨论。",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py",
+        "boreline/varword.py"
+      ]
+    },
+    "部署运维": {
+      "status": "unsupported",
+      "reason": "当前运行目标是本机工位及可重开的单柜体，没有必须解决的在线部署约束。",
+      "source_anchors": [
+        "boreline/server.py",
+        "boreline/cabinet.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "可验证的独立交接活动集中于接入维护，尚无适宜的另一类独立交付。",
+      "source_anchors": [
+        "boreline/operations.py",
+        "boreline/examples.py"
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "permutation",
+      "label": "针位双射",
+      "invariants": [
+        "每针一进一出"
+      ]
+    },
+    {
+      "id": "edition",
+      "label": "字片代号",
+      "invariants": [
+        "换代表达保持接线"
+      ]
+    },
+    {
+      "id": "envelope",
+      "label": "外封",
+      "invariants": [
+        "声明终点等于实际终点"
+      ]
+    },
+    {
+      "id": "integrity",
+      "label": "字片尾签",
+      "invariants": [
+        "CRC 验证覆盖原件载荷"
+      ]
+    },
+    {
+      "id": "word",
+      "label": "环列整数",
+      "invariants": [
+        "每个整数有界且最短"
+      ]
+    },
+    {
+      "id": "rings",
+      "label": "环列环次序",
+      "invariants": [
+        "互斥环按约定顺序"
+      ]
+    },
+    {
+      "id": "endpoint",
+      "label": "追针方向",
+      "invariants": [
+        "反向从输出端发起"
+      ]
+    },
+    {
+      "id": "relative",
+      "label": "相对输出环",
+      "invariants": [
+        "旧输出转新输出"
+      ]
+    },
+    {
+      "id": "equivalence",
+      "label": "接线身份",
+      "invariants": [
+        "语义相同与原件相同分别报告"
+      ]
+    },
+    {
+      "id": "ordered",
+      "label": "两段字片",
+      "invariants": [
+        "串接次序参与成品"
+      ]
+    },
+    {
+      "id": "inverse",
+      "label": "反接字片",
+      "invariants": [
+        "再次反接恢复接线"
+      ]
+    },
+    {
+      "id": "deposit",
+      "label": "字片柜登记",
+      "invariants": [
+        "一个原件只登记一次"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "原件回执",
+      "invariants": [
+        "按原件而非语义取回"
+      ]
+    },
+    {
+      "id": "pulse",
+      "label": "分轮实测记录",
+      "invariants": [
+        "轮间不并集解释"
+      ]
+    },
+    {
+      "id": "meter",
+      "label": "轮次输入预算",
+      "invariants": [
+        "预算和重复拒绝独立于吻合度"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "id": "envelope",
+      "subject": "envelope",
+      "states": [
+        "接收",
+        "外封合格",
+        "核验成功",
+        "拒收"
+      ],
+      "transitions": [
+        {
+          "from": "接收",
+          "to": "外封合格"
+        },
+        {
+          "from": "外封合格",
+          "to": "核验成功"
+        },
+        {
+          "from": "接收",
+          "to": "拒收"
+        },
+        {
+          "from": "外封合格",
+          "to": "拒收"
+        }
+      ],
+      "invariants": [
+        "只有核验成功才给出摘要"
+      ]
+    },
+    {
+      "id": "ordered",
+      "subject": "ordered",
+      "states": [
+        "等候左片",
+        "左片可用",
+        "两片可用",
+        "成品可用",
+        "拒收"
+      ],
+      "transitions": [
+        {
+          "from": "等候左片",
+          "to": "左片可用"
+        },
+        {
+          "from": "左片可用",
+          "to": "两片可用"
+        },
+        {
+          "from": "两片可用",
+          "to": "成品可用"
+        },
+        {
+          "from": "等候左片",
+          "to": "拒收"
+        },
+        {
+          "from": "左片可用",
+          "to": "拒收"
+        },
+        {
+          "from": "两片可用",
+          "to": "拒收"
+        }
+      ],
+      "invariants": [
+        "右片失败时不发布成品"
+      ]
+    },
+    {
+      "id": "deposit",
+      "subject": "deposit",
+      "states": [
+        "未登记",
+        "已登记",
+        "重试取原回执"
+      ],
+      "transitions": [
+        {
+          "from": "未登记",
+          "to": "已登记"
+        },
+        {
+          "from": "已登记",
+          "to": "重试取原回执"
+        },
+        {
+          "from": "重试取原回执",
+          "to": "重试取原回执"
+        }
+      ],
+      "invariants": [
+        "失败输入没有持久行"
+      ]
+    },
+    {
+      "id": "receipt",
+      "subject": "receipt",
+      "states": [
+        "请求",
+        "已找到",
+        "可下载",
+        "找不到",
+        "拒收"
+      ],
+      "transitions": [
+        {
+          "from": "请求",
+          "to": "已找到"
+        },
+        {
+          "from": "请求",
+          "to": "找不到"
+        },
+        {
+          "from": "请求",
+          "to": "拒收"
+        },
+        {
+          "from": "已找到",
+          "to": "可下载"
+        },
+        {
+          "from": "已找到",
+          "to": "拒收"
+        }
+      ],
+      "invariants": [
+        "返回的原件字节与回执一致"
+      ]
+    },
+    {
+      "id": "pulse",
+      "subject": "pulse",
+      "states": [
+        "读数输入",
+        "已核对",
+        "相符",
+        "可解释不符",
+        "拒收"
+      ],
+      "transitions": [
+        {
+          "from": "读数输入",
+          "to": "已核对"
+        },
+        {
+          "from": "读数输入",
+          "to": "拒收"
+        },
+        {
+          "from": "已核对",
+          "to": "相符"
+        },
+        {
+          "from": "已核对",
+          "to": "可解释不符"
+        }
+      ],
+      "invariants": [
+        "缺失和额外按轮解释"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "针位双射",
+      "occupied_by": [
+        "bijection"
+      ],
+      "available": true
+    },
+    {
+      "family": "字片代号",
+      "occupied_by": [
+        "canonical_encoding"
+      ],
+      "available": true
+    },
+    {
+      "family": "外封",
+      "occupied_by": [
+        "framing"
+      ],
+      "available": true
+    },
+    {
+      "family": "字片尾签",
+      "occupied_by": [
+        "byte_identity"
+      ],
+      "available": true
+    },
+    {
+      "family": "环列整数",
+      "occupied_by": [
+        "bounded_integer"
+      ],
+      "available": true
+    },
+    {
+      "family": "环列环次序",
+      "occupied_by": [
+        "canonical_encoding"
+      ],
+      "available": true
+    },
+    {
+      "family": "追针方向",
+      "occupied_by": [
+        "bijection"
+      ],
+      "available": true
+    },
+    {
+      "family": "相对输出环",
+      "occupied_by": [
+        "directional_composition"
+      ],
+      "available": true
+    },
+    {
+      "family": "接线身份",
+      "occupied_by": [
+        "semantic_identity"
+      ],
+      "available": true
+    },
+    {
+      "family": "两段字片",
+      "occupied_by": [
+        "directional_composition"
+      ],
+      "available": true
+    },
+    {
+      "family": "反接字片",
+      "occupied_by": [
+        "directional_composition"
+      ],
+      "available": true
+    },
+    {
+      "family": "字片柜登记",
+      "occupied_by": [
+        "atomic_deposit"
+      ],
+      "available": true
+    },
+    {
+      "family": "原件回执",
+      "occupied_by": [
+        "exact_retrieval"
+      ],
+      "available": true
+    },
+    {
+      "family": "分轮实测记录",
+      "occupied_by": [
+        "set_observation"
+      ],
+      "available": true
+    },
+    {
+      "family": "轮次输入预算",
+      "occupied_by": [
+        "structured_refusal"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "permutation",
+      "workflow_ids": [
+        "mint"
+      ],
+      "anchor": "针位双射",
+      "entry": "POST /boreline/api/mint",
+      "distinct_outcome": "重复针拒收",
+      "invariant": "每针一进一出",
+      "mechanism": "bijection",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "edition",
+      "workflow_ids": [
+        "recode"
+      ],
+      "anchor": "字片代号",
+      "entry": "POST /boreline/api/recode",
+      "distinct_outcome": "两代字节数及接线摘要",
+      "invariant": "换代表达保持接线",
+      "mechanism": "canonical_encoding",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ]
+    },
+    {
+      "id": "envelope",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "anchor": "外封",
+      "entry": "POST /boreline/api/inspect",
+      "distinct_outcome": "尺寸错误及首个边界位置",
+      "invariant": "声明终点等于实际终点",
+      "mechanism": "framing",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ]
+    },
+    {
+      "id": "integrity",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "anchor": "字片尾签",
+      "entry": "POST /boreline/api/inspect",
+      "distinct_outcome": "尾签错误位置",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "mechanism": "byte_identity",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ]
+    },
+    {
+      "id": "word",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "anchor": "环列整数",
+      "entry": "POST /boreline/api/inspect",
+      "distinct_outcome": "内层整数错误位置",
+      "invariant": "每个整数有界且最短",
+      "mechanism": "bounded_integer",
+      "source_anchors": [
+        "boreline/varword.py",
+        "boreline/sparse.py"
+      ]
+    },
+    {
+      "id": "rings",
+      "workflow_ids": [
+        "inspect"
+      ],
+      "anchor": "环列环次序",
+      "entry": "POST /boreline/api/inspect",
+      "distinct_outcome": "顺序或重复错误",
+      "invariant": "互斥环按约定顺序",
+      "mechanism": "canonical_encoding",
+      "source_anchors": [
+        "boreline/sparse.py",
+        "boreline/topology.py"
+      ]
+    },
+    {
+      "id": "endpoint",
+      "workflow_ids": [
+        "trace"
+      ],
+      "anchor": "追针方向",
+      "entry": "POST /boreline/api/trace",
+      "distinct_outcome": "两端逐针结果",
+      "invariant": "反向从输出端发起",
+      "mechanism": "bijection",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/topology.py"
+      ]
+    },
+    {
+      "id": "relative",
+      "workflow_ids": [
+        "compare"
+      ],
+      "anchor": "相对输出环",
+      "entry": "POST /boreline/api/compare",
+      "distinct_outcome": "相对环及移动针数",
+      "invariant": "旧输出转新输出",
+      "mechanism": "directional_composition",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py"
+      ]
+    },
+    {
+      "id": "equivalence",
+      "workflow_ids": [
+        "compare"
+      ],
+      "anchor": "接线身份",
+      "entry": "POST /boreline/api/compare",
+      "distinct_outcome": "两个同异标志",
+      "invariant": "语义相同与原件相同分别报告",
+      "mechanism": "semantic_identity",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/model.py"
+      ]
+    },
+    {
+      "id": "ordered",
+      "workflow_ids": [
+        "cascade"
+      ],
+      "anchor": "两段字片",
+      "entry": "POST /boreline/api/cascade",
+      "distinct_outcome": "成品字节和有序原件摘要",
+      "invariant": "串接次序参与成品",
+      "mechanism": "directional_composition",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ]
+    },
+    {
+      "id": "inverse",
+      "workflow_ids": [
+        "reverse"
+      ],
+      "anchor": "反接字片",
+      "entry": "POST /boreline/api/reverse",
+      "distinct_outcome": "反接前后的可取回成品",
+      "invariant": "再次反接恢复接线",
+      "mechanism": "directional_composition",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py"
+      ]
+    },
+    {
+      "id": "deposit",
+      "workflow_ids": [
+        "shelve"
+      ],
+      "anchor": "字片柜登记",
+      "entry": "POST /boreline/api/shelve",
+      "distinct_outcome": "created 和相同回执",
+      "invariant": "一个原件只登记一次",
+      "mechanism": "atomic_deposit",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "receipt",
+      "workflow_ids": [
+        "fetch"
+      ],
+      "anchor": "原件回执",
+      "entry": "POST /boreline/api/fetch",
+      "distinct_outcome": "下载字节和摘要",
+      "invariant": "按原件而非语义取回",
+      "mechanism": "exact_retrieval",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/reply.py"
+      ]
+    },
+    {
+      "id": "pulse",
+      "workflow_ids": [
+        "bench"
+      ],
+      "anchor": "分轮实测记录",
+      "entry": "POST /boreline/api/bench",
+      "distinct_outcome": "每轮的预期、缺失和额外",
+      "invariant": "轮间不并集解释",
+      "mechanism": "set_observation",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "meter",
+      "workflow_ids": [
+        "bench"
+      ],
+      "anchor": "轮次输入预算",
+      "entry": "POST /boreline/api/bench",
+      "distinct_outcome": "轮次结构及超限代码",
+      "invariant": "预算和重复拒绝独立于吻合度",
+      "mechanism": "structured_refusal",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/limits.py",
+        "boreline/intake.py"
+      ]
+    }
+  ],
+  "tension_points": [
+    {
+      "id": "mint",
+      "workflow_id": "mint",
+      "description": "编码体积与表示覆盖",
+      "tradeoff": "编码体积与表示覆盖",
+      "observable_failure": "重复输出被拒绝",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/codec.py",
+        "boreline/sparse.py"
+      ]
+    },
+    {
+      "id": "inspect",
+      "workflow_id": "inspect",
+      "description": "外封成功与内层有效必须分别判断",
+      "tradeoff": "外封成功与内层有效必须分别判断",
+      "observable_failure": "尾签或合法尾签下的内层错误拒绝",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py",
+        "boreline/sparse.py"
+      ]
+    },
+    {
+      "id": "trace",
+      "workflow_id": "trace",
+      "description": "端点方向决定非自逆接线的输出",
+      "tradeoff": "端点方向决定非自逆接线的输出",
+      "observable_failure": "超出针位拒绝",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "compare",
+      "workflow_id": "compare",
+      "description": "同义跨代不能混成相同原件",
+      "tradeoff": "同义跨代不能混成相同原件",
+      "observable_failure": "不同针位数拒绝",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "cascade",
+      "workflow_id": "cascade",
+      "description": "部分合法与整段可用性不能混淆",
+      "tradeoff": "部分合法与整段可用性不能混淆",
+      "observable_failure": "右片损坏时无成品",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ]
+    },
+    {
+      "id": "reverse",
+      "workflow_id": "reverse",
+      "description": "原始编号、逆关系与代号相互独立",
+      "tradeoff": "原始编号、逆关系与代号相互独立",
+      "observable_failure": "外封不完整拒绝",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py",
+        "boreline/codec.py"
+      ]
+    },
+    {
+      "id": "recode",
+      "workflow_id": "recode",
+      "description": "稀疏与密集的字节成本差异",
+      "tradeoff": "稀疏与密集的字节成本差异",
+      "observable_failure": "截断整数拒绝",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ]
+    },
+    {
+      "id": "shelve",
+      "workflow_id": "shelve",
+      "description": "同义原件分别保留且失败无痕",
+      "tradeoff": "同义原件分别保留且失败无痕",
+      "observable_failure": "畸形内层不写柜",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/codec.py",
+        "boreline/operations.py"
+      ]
+    },
+    {
+      "id": "fetch",
+      "workflow_id": "fetch",
+      "description": "持久字节必须以原身份取回",
+      "tradeoff": "持久字节必须以原身份取回",
+      "observable_failure": "未知回执返回 404",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/frame.py",
+        "boreline/reply.py"
+      ]
+    },
+    {
+      "id": "bench",
+      "workflow_id": "bench",
+      "description": "可解释的不符与畸形输入分开",
+      "tradeoff": "可解释的不符与畸形输入分开",
+      "observable_failure": "轮内重复拒绝",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/intake.py"
+      ]
+    }
+  ],
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {
+      "功能开发": 4,
+      "功能优化": 3,
+      "代码重构": 1,
+      "项目维护": 1,
+      "技术讨论": 1
+    },
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "代码重构": 15,
+      "项目维护": 15,
+      "技术讨论": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "prompt_anchors": [
+    {
+      "id": "功能开发-permutation",
+      "task_type": "功能开发",
+      "capability_family": "针位双射",
+      "subject": "受制约的制片",
+      "state": "目标全量给定",
+      "invariant": "每针一进一出",
+      "observable": "重复针拒收。开放面：利用已核验的双射交付新的装配关系。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "mint"
+      ],
+      "extension_seam_id": "permutation"
+    },
+    {
+      "id": "功能开发-edition",
+      "task_type": "功能开发",
+      "capability_family": "字片代号",
+      "subject": "代际适配成品",
+      "state": "来源已核验",
+      "invariant": "换代表达保持接线",
+      "observable": "两代字节数及接线摘要。开放面：维持语义并交付新容器。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/dense.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "recode"
+      ],
+      "extension_seam_id": "edition"
+    },
+    {
+      "id": "功能开发-envelope",
+      "task_type": "功能开发",
+      "capability_family": "外封",
+      "subject": "分段到片",
+      "state": "帧头可读",
+      "invariant": "声明终点等于实际终点",
+      "observable": "尺寸错误及首个边界位置。开放面：从运输片段得到可核验字片。",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ],
+      "extension_seam_id": "envelope"
+    },
+    {
+      "id": "功能开发-integrity",
+      "task_type": "功能开发",
+      "capability_family": "字片尾签",
+      "subject": "收片证明",
+      "state": "长度完整",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "observable": "尾签错误位置。开放面：生成绑定原件的独立核对证据。",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ],
+      "extension_seam_id": "integrity"
+    },
+    {
+      "id": "功能开发-word",
+      "task_type": "功能开发",
+      "capability_family": "环列整数",
+      "subject": "字段读回",
+      "state": "外封已验签",
+      "invariant": "每个整数有界且最短",
+      "observable": "内层整数错误位置。开放面：提供分量来源的可读记录。",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "boreline/varword.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/varword.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ],
+      "extension_seam_id": "word"
+    },
+    {
+      "id": "功能开发-rings",
+      "task_type": "功能开发",
+      "capability_family": "环列环次序",
+      "subject": "环作用域",
+      "state": "载荷可解析",
+      "invariant": "互斥环按约定顺序",
+      "observable": "顺序或重复错误。开放面：形成局部封闭的接线产物。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/sparse.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/sparse.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ],
+      "extension_seam_id": "rings"
+    },
+    {
+      "id": "功能开发-endpoint",
+      "task_type": "功能开发",
+      "capability_family": "追针方向",
+      "subject": "两端标号",
+      "state": "非自逆接线",
+      "invariant": "反向从输出端发起",
+      "observable": "两端逐针结果。开放面：在双侧外部编号间交付合法字片。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/trace.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "trace"
+      ],
+      "extension_seam_id": "endpoint"
+    },
+    {
+      "id": "功能开发-relative",
+      "task_type": "功能开发",
+      "capability_family": "相对输出环",
+      "subject": "对照产物",
+      "state": "同阶异义",
+      "invariant": "旧输出转新输出",
+      "observable": "相对环及移动针数。开放面：生成可以复读的相对关系字片。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ],
+      "extension_seam_id": "relative"
+    },
+    {
+      "id": "功能开发-equivalence",
+      "task_type": "功能开发",
+      "capability_family": "接线身份",
+      "subject": "物理别名",
+      "state": "同义跨代",
+      "invariant": "语义相同与原件相同分别报告",
+      "observable": "两个同异标志。开放面：交付绑定多种显示的接线引用。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/model.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/model.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ],
+      "extension_seam_id": "equivalence"
+    },
+    {
+      "id": "功能开发-ordered",
+      "task_type": "功能开发",
+      "capability_family": "两段字片",
+      "subject": "链段交接",
+      "state": "左右片已核验",
+      "invariant": "串接次序参与成品",
+      "observable": "成品字节和有序原件摘要。开放面：交付含可核验各段关系的成品。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/operations.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "cascade"
+      ],
+      "extension_seam_id": "ordered"
+    },
+    {
+      "id": "功能开发-inverse",
+      "task_type": "功能开发",
+      "capability_family": "反接字片",
+      "subject": "方向导览",
+      "state": "成品已复验",
+      "invariant": "再次反接恢复接线",
+      "observable": "反接前后的可取回成品。开放面：生成对侧独立工位的读数单。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "reverse"
+      ],
+      "extension_seam_id": "inverse"
+    },
+    {
+      "id": "功能开发-deposit",
+      "task_type": "功能开发",
+      "capability_family": "字片柜登记",
+      "subject": "分组交付",
+      "state": "同原件多次递交",
+      "invariant": "一个原件只登记一次",
+      "observable": "created 和相同回执。开放面：生成绑定工位及各原件身份的交接件。",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "shelve"
+      ],
+      "extension_seam_id": "deposit"
+    },
+    {
+      "id": "功能开发-receipt",
+      "task_type": "功能开发",
+      "capability_family": "原件回执",
+      "subject": "原件保管凭证",
+      "state": "进程重新打开柜体",
+      "invariant": "按原件而非语义取回",
+      "observable": "下载字节和摘要。开放面：形成可离开现有柜体核对的凭证。",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/reply.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/reply.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "fetch"
+      ],
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "功能开发-pulse",
+      "task_type": "功能开发",
+      "capability_family": "分轮实测记录",
+      "subject": "读数推断",
+      "state": "已知候选接线",
+      "invariant": "轮间不并集解释",
+      "observable": "每轮的预期、缺失和额外。开放面：从台架观测决定唯一或多解。",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ],
+      "extension_seam_id": "pulse"
+    },
+    {
+      "id": "功能开发-meter",
+      "task_type": "功能开发",
+      "capability_family": "轮次输入预算",
+      "subject": "台架分轮计划",
+      "state": "针数累积增长",
+      "invariant": "预算和重复拒绝独立于吻合度",
+      "observable": "轮次结构及超限代码。开放面：为受限轮数生成具有区分性的读数请求。",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/limits.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/limits.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ],
+      "extension_seam_id": "meter"
+    },
+    {
+      "id": "功能优化-permutation",
+      "task_type": "功能优化",
+      "capability_family": "针位双射",
+      "subject": "制片失败定位",
+      "state": "目标全量给定",
+      "invariant": "每针一进一出",
+      "observable": "重复针拒收。开放面：旧制片流程提供合法补齐范围。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "mint"
+      ]
+    },
+    {
+      "id": "功能优化-edition",
+      "task_type": "功能优化",
+      "capability_family": "字片代号",
+      "subject": "换代预算",
+      "state": "来源已核验",
+      "invariant": "换代表达保持接线",
+      "observable": "两代字节数及接线摘要。开放面：换版时解释确定的代际边界。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/dense.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "recode"
+      ]
+    },
+    {
+      "id": "功能优化-envelope",
+      "task_type": "功能优化",
+      "capability_family": "外封",
+      "subject": "外封拒收反馈",
+      "state": "帧头可读",
+      "invariant": "声明终点等于实际终点",
+      "observable": "尺寸错误及首个边界位置。开放面：当前核验可解释已收到和声明终点。",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "功能优化-integrity",
+      "task_type": "功能优化",
+      "capability_family": "字片尾签",
+      "subject": "连续核验保留现场",
+      "state": "长度完整",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "observable": "尾签错误位置。开放面：更换坏片后继续当前核对动作。",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "功能优化-word",
+      "task_type": "功能优化",
+      "capability_family": "环列整数",
+      "subject": "整数拒绝判定",
+      "state": "外封已验签",
+      "invariant": "每个整数有界且最短",
+      "observable": "内层整数错误位置。开放面：保持偏移同时改善类型解释。",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "boreline/varword.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/varword.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "功能优化-rings",
+      "task_type": "功能优化",
+      "capability_family": "环列环次序",
+      "subject": "环列摘要导航",
+      "state": "载荷可解析",
+      "invariant": "互斥环按约定顺序",
+      "observable": "顺序或重复错误。开放面：控制大量环的首屏负担。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/sparse.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/sparse.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "功能优化-endpoint",
+      "task_type": "功能优化",
+      "capability_family": "追针方向",
+      "subject": "成组追针",
+      "state": "非自逆接线",
+      "invariant": "反向从输出端发起",
+      "observable": "两端逐针结果。开放面：在追针时保持端点方向和针号次序。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/trace.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "功能优化-relative",
+      "task_type": "功能优化",
+      "capability_family": "相对输出环",
+      "subject": "刻度偏移对照",
+      "state": "同阶异义",
+      "invariant": "旧输出转新输出",
+      "observable": "相对环及移动针数。开放面：在已有环对照中处理有限未知坐标。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "功能优化-equivalence",
+      "task_type": "功能优化",
+      "capability_family": "接线身份",
+      "subject": "等义归因",
+      "state": "同义跨代",
+      "invariant": "语义相同与原件相同分别报告",
+      "observable": "两个同异标志。开放面：解释同义原件表示不同的范围。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/model.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/model.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "功能优化-ordered",
+      "task_type": "功能优化",
+      "capability_family": "两段字片",
+      "subject": "多段见证串接",
+      "state": "左右片已核验",
+      "invariant": "串接次序参与成品",
+      "observable": "成品字节和有序原件摘要。开放面：同一串接流程给出中间站关系。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/operations.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "id": "功能优化-inverse",
+      "task_type": "功能优化",
+      "capability_family": "反接字片",
+      "subject": "反接入位",
+      "state": "成品已复验",
+      "invariant": "再次反接恢复接线",
+      "observable": "反接前后的可取回成品。开放面：旧反向流程保留新旧针序的查看语境。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "reverse"
+      ]
+    },
+    {
+      "id": "功能优化-deposit",
+      "task_type": "功能优化",
+      "capability_family": "字片柜登记",
+      "subject": "柜体重试反馈",
+      "state": "同原件多次递交",
+      "invariant": "一个原件只登记一次",
+      "observable": "created 和相同回执。开放面：多次递交时明确既有原件身份。",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "shelve"
+      ]
+    },
+    {
+      "id": "功能优化-receipt",
+      "task_type": "功能优化",
+      "capability_family": "原件回执",
+      "subject": "取回可追踪性",
+      "state": "进程重新打开柜体",
+      "invariant": "按原件而非语义取回",
+      "observable": "下载字节和摘要。开放面：批量翻阅时仍复验原件。",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/reply.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/reply.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "fetch"
+      ]
+    },
+    {
+      "id": "功能优化-pulse",
+      "task_type": "功能优化",
+      "capability_family": "分轮实测记录",
+      "subject": "局部观测对读",
+      "state": "已知候选接线",
+      "invariant": "轮间不并集解释",
+      "observable": "每轮的预期、缺失和额外。开放面：逐轮核对受限可见范围。",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "功能优化-meter",
+      "task_type": "功能优化",
+      "capability_family": "轮次输入预算",
+      "subject": "密集台架可读性",
+      "state": "针数累积增长",
+      "invariant": "预算和重复拒绝独立于吻合度",
+      "observable": "轮次结构及超限代码。开放面：读数预算附近只展开需要的轮次。",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/limits.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/limits.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "代码重构-permutation",
+      "task_type": "代码重构",
+      "capability_family": "针位双射",
+      "subject": "制片输入职责",
+      "state": "目标全量给定",
+      "invariant": "每针一进一出",
+      "observable": "重复针拒收。开放面：界面结构和双射约束有独立归属。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "mint"
+      ]
+    },
+    {
+      "id": "代码重构-edition",
+      "task_type": "代码重构",
+      "capability_family": "字片代号",
+      "subject": "版本分派职责",
+      "state": "来源已核验",
+      "invariant": "换代表达保持接线",
+      "observable": "两代字节数及接线摘要。开放面：同义换代与选择代号分别维护。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/dense.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "recode"
+      ]
+    },
+    {
+      "id": "代码重构-envelope",
+      "task_type": "代码重构",
+      "capability_family": "外封",
+      "subject": "外封分段契约",
+      "state": "帧头可读",
+      "invariant": "声明终点等于实际终点",
+      "observable": "尺寸错误及首个边界位置。开放面：字节输入边界统一供各入口使用。",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "代码重构-integrity",
+      "task_type": "代码重构",
+      "capability_family": "字片尾签",
+      "subject": "校验阶段解耦",
+      "state": "长度完整",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "observable": "尾签错误位置。开放面：校验覆盖范围与用户拒绝映射分别维护。",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "代码重构-word",
+      "task_type": "代码重构",
+      "capability_family": "环列整数",
+      "subject": "整数读取职责",
+      "state": "外封已验签",
+      "invariant": "每个整数有界且最短",
+      "observable": "内层整数错误位置。开放面：字段游标不跨越声明边界。",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "boreline/varword.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/varword.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "代码重构-rings",
+      "task_type": "代码重构",
+      "capability_family": "环列环次序",
+      "subject": "环规则职责",
+      "state": "载荷可解析",
+      "invariant": "互斥环按约定顺序",
+      "observable": "顺序或重复错误。开放面：规范性核验和域接线构造解耦。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/sparse.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/sparse.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "代码重构-endpoint",
+      "task_type": "代码重构",
+      "capability_family": "追针方向",
+      "subject": "双向查询职责",
+      "state": "非自逆接线",
+      "invariant": "反向从输出端发起",
+      "observable": "两端逐针结果。开放面：逆关系的唯一事实供两个端点使用。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/trace.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "代码重构-relative",
+      "task_type": "代码重构",
+      "capability_family": "相对输出环",
+      "subject": "相对关系职责",
+      "state": "同阶异义",
+      "invariant": "旧输出转新输出",
+      "observable": "相对环及移动针数。开放面：双射计算与对照呈现独立。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "代码重构-equivalence",
+      "task_type": "代码重构",
+      "capability_family": "接线身份",
+      "subject": "身份边界",
+      "state": "同义跨代",
+      "invariant": "语义相同与原件相同分别报告",
+      "observable": "两个同异标志。开放面：原件摘要和接线摘要各自构造。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/model.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/model.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "代码重构-ordered",
+      "task_type": "代码重构",
+      "capability_family": "两段字片",
+      "subject": "派生产物职责",
+      "state": "左右片已核验",
+      "invariant": "串接次序参与成品",
+      "observable": "成品字节和有序原件摘要。开放面：来源顺序与回执构造独立。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/operations.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "id": "代码重构-inverse",
+      "task_type": "代码重构",
+      "capability_family": "反接字片",
+      "subject": "反接入口复用",
+      "state": "成品已复验",
+      "invariant": "再次反接恢复接线",
+      "observable": "反接前后的可取回成品。开放面：各代成品统一经过复验。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "reverse"
+      ]
+    },
+    {
+      "id": "代码重构-deposit",
+      "task_type": "代码重构",
+      "capability_family": "字片柜登记",
+      "subject": "收件存储边界",
+      "state": "同原件多次递交",
+      "invariant": "一个原件只登记一次",
+      "observable": "created 和相同回执。开放面：柜体依赖已核验原件及其回执。",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "shelve"
+      ]
+    },
+    {
+      "id": "代码重构-receipt",
+      "task_type": "代码重构",
+      "capability_family": "原件回执",
+      "subject": "取回恢复边界",
+      "state": "进程重新打开柜体",
+      "invariant": "按原件而非语义取回",
+      "observable": "下载字节和摘要。开放面：持久字节复验与 HTTP 返回独立。",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/reply.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/reply.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "fetch"
+      ]
+    },
+    {
+      "id": "代码重构-pulse",
+      "task_type": "代码重构",
+      "capability_family": "分轮实测记录",
+      "subject": "台架职责",
+      "state": "已知候选接线",
+      "invariant": "轮间不并集解释",
+      "observable": "每轮的预期、缺失和额外。开放面：针位合法性与读数解释各自维护。",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "代码重构-meter",
+      "task_type": "代码重构",
+      "capability_family": "轮次输入预算",
+      "subject": "台架限额归属",
+      "state": "针数累积增长",
+      "invariant": "预算和重复拒绝独立于吻合度",
+      "observable": "轮次结构及超限代码。开放面：分轮预算和请求体预算分别报告。",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/limits.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/limits.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "项目维护-permutation",
+      "task_type": "项目维护",
+      "capability_family": "针位双射",
+      "subject": "直列接入资料",
+      "state": "目标全量给定",
+      "invariant": "每针一进一出",
+      "observable": "重复针拒收。开放面：公开针号排列和最小例。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "mint"
+      ]
+    },
+    {
+      "id": "项目维护-edition",
+      "task_type": "项目维护",
+      "capability_family": "字片代号",
+      "subject": "换代接入资料",
+      "state": "来源已核验",
+      "invariant": "换代表达保持接线",
+      "observable": "两代字节数及接线摘要。开放面：同义两代的校核及体积表。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/dense.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "recode"
+      ]
+    },
+    {
+      "id": "项目维护-envelope",
+      "task_type": "项目维护",
+      "capability_family": "外封",
+      "subject": "外封字节向量",
+      "state": "帧头可读",
+      "invariant": "声明终点等于实际终点",
+      "observable": "尺寸错误及首个边界位置。开放面：声明边界内外的独立接入样片。",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "项目维护-integrity",
+      "task_type": "项目维护",
+      "capability_family": "字片尾签",
+      "subject": "CRC 接收规程",
+      "state": "长度完整",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "observable": "尾签错误位置。开放面：提供坏尾签及正确覆盖范围证据。",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "项目维护-word",
+      "task_type": "项目维护",
+      "capability_family": "环列整数",
+      "subject": "整数接入矩阵",
+      "state": "外封已验签",
+      "invariant": "每个整数有界且最短",
+      "observable": "内层整数错误位置。开放面：记录跨组与终止样片。",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "boreline/varword.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/varword.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "项目维护-rings",
+      "task_type": "项目维护",
+      "capability_family": "环列环次序",
+      "subject": "环列接入矩阵",
+      "state": "载荷可解析",
+      "invariant": "互斥环按约定顺序",
+      "observable": "顺序或重复错误。开放面：记录互斥、排序及直通字节向量。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/sparse.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/sparse.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "项目维护-endpoint",
+      "task_type": "项目维护",
+      "capability_family": "追针方向",
+      "subject": "双端读针操作手册",
+      "state": "非自逆接线",
+      "invariant": "反向从输出端发起",
+      "observable": "两端逐针结果。开放面：用非自逆接线核对方向。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/trace.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "项目维护-relative",
+      "task_type": "项目维护",
+      "capability_family": "相对输出环",
+      "subject": "对照读法",
+      "state": "同阶异义",
+      "invariant": "旧输出转新输出",
+      "observable": "相对环及移动针数。开放面：从相对环还原旧端到新端。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "项目维护-equivalence",
+      "task_type": "项目维护",
+      "capability_family": "接线身份",
+      "subject": "回执词典",
+      "state": "同义跨代",
+      "invariant": "语义相同与原件相同分别报告",
+      "observable": "两个同异标志。开放面：两类摘要及使用场景供接入方查阅。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/model.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/model.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "项目维护-ordered",
+      "task_type": "项目维护",
+      "capability_family": "两段字片",
+      "subject": "串接标记手册",
+      "state": "左右片已核验",
+      "invariant": "串接次序参与成品",
+      "observable": "成品字节和有序原件摘要。开放面：用不可交换的样片记录左右序。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/operations.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "id": "项目维护-inverse",
+      "task_type": "项目维护",
+      "capability_family": "反接字片",
+      "subject": "反向交接文档",
+      "state": "成品已复验",
+      "invariant": "再次反接恢复接线",
+      "observable": "反接前后的可取回成品。开放面：需能重走反接往返。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "reverse"
+      ]
+    },
+    {
+      "id": "项目维护-deposit",
+      "task_type": "项目维护",
+      "capability_family": "字片柜登记",
+      "subject": "登记值班手册",
+      "state": "同原件多次递交",
+      "invariant": "一个原件只登记一次",
+      "observable": "created 和相同回执。开放面：区分重复与独立原件证据。",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "shelve"
+      ]
+    },
+    {
+      "id": "项目维护-receipt",
+      "task_type": "项目维护",
+      "capability_family": "原件回执",
+      "subject": "柜体交接程序",
+      "state": "进程重新打开柜体",
+      "invariant": "按原件而非语义取回",
+      "observable": "下载字节和摘要。开放面：重启后验证回执与原件。",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/reply.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/reply.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "fetch"
+      ]
+    },
+    {
+      "id": "项目维护-pulse",
+      "task_type": "项目维护",
+      "capability_family": "分轮实测记录",
+      "subject": "台架实测手册",
+      "state": "已知候选接线",
+      "invariant": "轮间不并集解释",
+      "observable": "每轮的预期、缺失和额外。开放面：用可解释不符和拒绝输入培训。",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "项目维护-meter",
+      "task_type": "项目维护",
+      "capability_family": "轮次输入预算",
+      "subject": "限额交接资料",
+      "state": "针数累积增长",
+      "invariant": "预算和重复拒绝独立于吻合度",
+      "observable": "轮次结构及超限代码。开放面：记录正常边界与超额响应。",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/limits.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/limits.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "技术讨论-permutation",
+      "task_type": "技术讨论",
+      "capability_family": "针位双射",
+      "subject": "双射输入取舍",
+      "state": "目标全量给定",
+      "invariant": "每针一进一出",
+      "observable": "重复针拒收。开放面：分析全量描述与约束描述的取舍。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "mint"
+      ]
+    },
+    {
+      "id": "技术讨论-edition",
+      "task_type": "技术讨论",
+      "capability_family": "字片代号",
+      "subject": "代际发放取舍",
+      "state": "来源已核验",
+      "invariant": "换代表达保持接线",
+      "observable": "两代字节数及接线摘要。开放面：按接线密度和设备代号测量分配。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/dense.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/dense.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "recode"
+      ]
+    },
+    {
+      "id": "技术讨论-envelope",
+      "task_type": "技术讨论",
+      "capability_family": "外封",
+      "subject": "外封分片取舍",
+      "state": "帧头可读",
+      "invariant": "声明终点等于实际终点",
+      "observable": "尺寸错误及首个边界位置。开放面：比较等待完整和逐段接收的证据。",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "技术讨论-integrity",
+      "task_type": "技术讨论",
+      "capability_family": "字片尾签",
+      "subject": "CRC 定位取舍",
+      "state": "长度完整",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "observable": "尾签错误位置。开放面：比较拒绝时机与现场定位成本。",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "技术讨论-word",
+      "task_type": "技术讨论",
+      "capability_family": "环列整数",
+      "subject": "整数边界取舍",
+      "state": "外封已验签",
+      "invariant": "每个整数有界且最短",
+      "observable": "内层整数错误位置。开放面：从编码尺度分析接收预算。",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "boreline/varword.py",
+        "boreline/sparse.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/varword.py",
+          "boreline/sparse.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "技术讨论-rings",
+      "task_type": "技术讨论",
+      "capability_family": "环列环次序",
+      "subject": "环列规范性取舍",
+      "state": "载荷可解析",
+      "invariant": "互斥环按约定顺序",
+      "observable": "顺序或重复错误。开放面：规范化与保留原始证据的冲突。",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "boreline/sparse.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/sparse.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "技术讨论-endpoint",
+      "task_type": "技术讨论",
+      "capability_family": "追针方向",
+      "subject": "逆向查询取舍",
+      "state": "非自逆接线",
+      "invariant": "反向从输出端发起",
+      "observable": "两端逐针结果。开放面：分析成组追针的时间与空间成本。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/trace.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/trace.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "trace"
+      ]
+    },
+    {
+      "id": "技术讨论-relative",
+      "task_type": "技术讨论",
+      "capability_family": "相对输出环",
+      "subject": "相对环解释取舍",
+      "state": "同阶异义",
+      "invariant": "旧输出转新输出",
+      "observable": "相对环及移动针数。开放面：比较错位环与逐针呈现的查阅成本。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "技术讨论-equivalence",
+      "task_type": "技术讨论",
+      "capability_family": "接线身份",
+      "subject": "身份索引取舍",
+      "state": "同义跨代",
+      "invariant": "语义相同与原件相同分别报告",
+      "observable": "两个同异标志。开放面：原件去重与语义归并的差别。",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "boreline/compare.py",
+        "boreline/model.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/compare.py",
+          "boreline/model.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "技术讨论-ordered",
+      "task_type": "技术讨论",
+      "capability_family": "两段字片",
+      "subject": "链路见证取舍",
+      "state": "左右片已核验",
+      "invariant": "串接次序参与成品",
+      "observable": "成品字节和有序原件摘要。开放面：中间全量见证与定位重算。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/operations.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/operations.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "id": "技术讨论-inverse",
+      "task_type": "技术讨论",
+      "capability_family": "反接字片",
+      "subject": "反接留证取舍",
+      "state": "成品已复验",
+      "invariant": "再次反接恢复接线",
+      "observable": "反接前后的可取回成品。开放面：比较现场保存反接与按需反推。",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "boreline/derive.py",
+        "boreline/topology.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/derive.py",
+          "boreline/topology.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "reverse"
+      ]
+    },
+    {
+      "id": "技术讨论-deposit",
+      "task_type": "技术讨论",
+      "capability_family": "字片柜登记",
+      "subject": "收柜事务取舍",
+      "state": "同原件多次递交",
+      "invariant": "一个原件只登记一次",
+      "observable": "created 和相同回执。开放面：登记排序、原件幂等与写入量。",
+      "primary_mechanism": "idempotency",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "shelve"
+      ]
+    },
+    {
+      "id": "技术讨论-receipt",
+      "task_type": "技术讨论",
+      "capability_family": "原件回执",
+      "subject": "归档复验取舍",
+      "state": "进程重新打开柜体",
+      "invariant": "按原件而非语义取回",
+      "observable": "下载字节和摘要。开放面：按回执取回和逐次复验成本。",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "boreline/cabinet.py",
+        "boreline/reply.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/cabinet.py",
+          "boreline/reply.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "fetch"
+      ]
+    },
+    {
+      "id": "技术讨论-pulse",
+      "task_type": "技术讨论",
+      "capability_family": "分轮实测记录",
+      "subject": "读数可辨识取舍",
+      "state": "已知候选接线",
+      "invariant": "轮间不并集解释",
+      "observable": "每轮的预期、缺失和额外。开放面：比较多轮有限点亮的定位成本。",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/model.py",
+        "boreline/operations.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/model.py",
+          "boreline/operations.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "技术讨论-meter",
+      "task_type": "技术讨论",
+      "capability_family": "轮次输入预算",
+      "subject": "台架容量取舍",
+      "state": "针数累积增长",
+      "invariant": "预算和重复拒绝独立于吻合度",
+      "observable": "轮次结构及超限代码。开放面：在有限观测预算下评估覆盖率。",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "boreline/pulse.py",
+        "boreline/limits.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/pulse.py",
+          "boreline/limits.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "bench"
+      ]
+    },
+    {
+      "id": "质量保障-envelope",
+      "task_type": "质量保障",
+      "capability_family": "外封",
+      "subject": "核验边界交叉复验",
+      "state": "帧头可读",
+      "invariant": "声明终点等于实际终点",
+      "observable": "尺寸错误及首个边界位置。开放面：以不同外封和内层缺陷核对接收优先级。",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/intake.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/intake.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "问题排查与诊断-integrity",
+      "task_type": "问题排查与诊断",
+      "capability_family": "字片尾签",
+      "subject": "两阶段拒收归因",
+      "state": "长度完整",
+      "invariant": "CRC 验证覆盖原件载荷",
+      "observable": "尾签错误位置。开放面：区分完整传输与不可用内层的证据。",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "boreline/frame.py",
+        "boreline/codec.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "boreline/frame.py",
+          "boreline/codec.py"
+        ],
+        "functions": []
+      },
+      "workflow_ids": [
+        "inspect"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "language": "Python + HTML/CSS/JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "build_command": "python3 -m compileall -q boreline",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "mint",
+      "command": "python3 -m boreline.walkthrough mint"
+    },
+    {
+      "workflow_id": "inspect",
+      "command": "python3 -m boreline.walkthrough inspect"
+    },
+    {
+      "workflow_id": "trace",
+      "command": "python3 -m boreline.walkthrough trace"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -m boreline.walkthrough compare"
+    },
+    {
+      "workflow_id": "cascade",
+      "command": "python3 -m boreline.walkthrough cascade"
+    },
+    {
+      "workflow_id": "reverse",
+      "command": "python3 -m boreline.walkthrough reverse"
+    },
+    {
+      "workflow_id": "recode",
+      "command": "python3 -m boreline.walkthrough recode"
+    },
+    {
+      "workflow_id": "shelve",
+      "command": "python3 -m boreline.walkthrough shelve"
+    },
+    {
+      "workflow_id": "fetch",
+      "command": "python3 -m boreline.walkthrough fetch"
+    },
+    {
+      "workflow_id": "bench",
+      "command": "python3 -m boreline.walkthrough bench"
+    }
+  ]
+}
