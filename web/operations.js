@@ -1,4 +1,4 @@
-import {rounds} from "./bench.js";
+import {rounds, candidates} from "./bench.js";
 
 const field = id => document.getElementById(id);
 const withRight = new Set(["compare", "cascade"]);
@@ -23,6 +23,15 @@ export function input(action, left, right) {
     data.pin = field("pin").valueAsNumber;
     data.side = field("side").value;
   }
-  if (action === "bench") data.rounds = rounds(field("light").value, field("seen").value);
+  if (action === "bench") {
+    data.rounds = rounds(field("light").value, field("seen").value, field("scope").value);
+    data.label = "网页点亮核对";
+  }
+  if (action === "bench-plan") {
+    data.rounds = rounds(field("plan-light").value, field("plan-seen").value, field("plan-scope").value);
+    data.candidates = candidates(field("plan-candidates").value);
+    data.remaining = field("plan-remaining").valueAsNumber;
+    data.label = "网页补测规划";
+  }
   return data;
 }

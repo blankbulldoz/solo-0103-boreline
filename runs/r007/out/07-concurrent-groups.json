@@ -1,0 +1,46 @@
+{
+  "concurrent": true,
+  "barrier": "Barrier(2) 同时放行",
+  "groups": [
+    {
+      "group": "group-A-all-correct",
+      "label": "甲组-两轮补测全读对",
+      "http_status": 200,
+      "round_trip_ms": 12.198,
+      "judgment": {
+        "matches": true,
+        "all_verified": true,
+        "clean": true,
+        "verified_count": 64,
+        "round10_missing": []
+      },
+      "record_file": "out/groups/group-A-all-correct-request.json",
+      "judgment_file": "out/groups/group-A-all-correct-judgment.json"
+    },
+    {
+      "group": "group-B-miss64",
+      "label": "乙组-T3少读64",
+      "http_status": 200,
+      "round_trip_ms": 11.533,
+      "judgment": {
+        "matches": false,
+        "all_verified": false,
+        "clean": false,
+        "verified_count": 63,
+        "round10_missing": [
+          64
+        ],
+        "fewer_lit": [
+          {
+            "pin": 64,
+            "rounds": [
+              10
+            ]
+          }
+        ]
+      },
+      "record_file": "out/groups/group-B-miss64-request.json",
+      "judgment_file": "out/groups/group-B-miss64-judgment.json"
+    }
+  ]
+}

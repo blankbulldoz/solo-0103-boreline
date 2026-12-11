@@ -1,3 +1,4 @@
+from .benchplan import plan_coverage
 from .codec import make, verify
 from .compare import compare
 from .derive import cascade, recode, reverse
@@ -15,6 +16,8 @@ class Workbench:
         self.actions = {name: getattr(self, name) for name in
                         ('mint', 'inspect', 'trace', 'compare', 'cascade', 'reverse', 'recode',
                          'shelve', 'fetch', 'bench')}
+        # HTTP route names may use a hyphen while Python method names use underscore.
+        self.actions['bench-plan'] = self.bench_plan
 
     def run(self, action, data):
         return self.actions[action](data)
@@ -67,4 +70,12 @@ class Workbench:
 
     def bench(self, data):
         artifact = self.wire(data)
-        return {"artifact": artifact.summary(), "bench": bench(artifact.wiring, data.get('rounds'))}
+        return {"artifact": artifact.summary(),
+                "bench": bench(artifact.wiring, data.get('rounds'), data.get('label'))}
+
+    def bench_plan(self, data):
+        artifact = self.wire(data)
+        report = bench(artifact.wiring, data.get('rounds'), data.get('label'))
+        plan = plan_coverage(artifact.wiring.width, report['review']['blind_pins'],
+                              data.get('candidates'), data.get('remaining'))
+        return {"artifact": artifact.summary(), "bench": report, "plan": plan}

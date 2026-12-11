@@ -23,8 +23,11 @@
 | `recode` | `left`、`version` | 保持接线的另一代表示和来源摘要 |
 | `shelve` | `left` | 原件回执及 `created` |
 | `fetch` | `receipt`，64 位小写十六进制 | 已登记字片的确切字节 |
-| `bench` | `left`、`rounds`（每轮含针号数组 `light` 和 `seen`） | 对每轮给出预期输出和缺失、额外读数 |
+| `bench` | `left`、`rounds`（每轮含针号数组 `light` 和 `seen`，可选 `scope` 与 `tag`）、可选 `label` | 逐轮给出预期输出、可见范围内的缺失（少亮）、额外（多亮）、范围外预期与范围外实测（矛盾），并返回跨轮合并复核 `review` |
+| `bench-plan` | `left`、`rounds`、`candidates`（1 至 32 项 `{id, scope}`）、可选 `remaining` | 先做点亮复核，再对 `review.blind_pins` 求精确最小集合覆盖，给出最少轮数、建议编号与当班轮数是否够用 |
 
-点亮集和实测集允许为空，各端单轮针号不得重复。每次 1 至 32 轮，点亮及实测合计至多 65,536 个针号。实测缺失或额外属于可解释读数，整个 HTTP 操作依然成功，`matches` 为假。
+点亮集和实测集允许为空，各端单轮针号不得重复。每次 1 至 32 轮，点亮、实测与可见范围合计至多 65,536 个针号。实测缺失或额外属于可解释读数，整个 HTTP 操作依然成功，`matches` 为假。
+
+`scope` 是该轮探头实际覆盖的**输出**针集合；省略或为 `null` 的轮次按老记录全可见处理。有 `scope` 时：`missing` 只统计预期且在范围内却未读到的输出（少亮），`extra` 只统计范围内读到的非预期输出（多亮）；预期但在范围外的针列入 `not_visible`（未观测，不算缺失）；`seen` 中落在 `scope` 外的针列入 `contradiction`，表示该轮记录自相矛盾并给出轮号。`review.groups` 按相同 `light` 集合合并各轮证据，每针保留 `coverage_rounds`、`seen_rounds`、`miss_rounds`、`contradiction_rounds` 与逐轮 `basis`；曾在早轮少亮、后轮读对的针仍会出现在 `fewer_lit` 中并保留轮号。`bench-plan` 的 `selection` 只是计划，`planned_only` 为真；计划覆盖的针必须等补测实测经 `bench` 提交后才进入 `verified`。`remaining` 给定时，最小覆盖轮数超过它或存在无表覆盖的盲区针，`verdict` 为「本班无法核清」。
 
 成功包含 `ok: true`。拒绝包含 `ok: false`、机读 `code`、中文 `message`，有已知字节位置时返回 `offset`。按首部、尺寸、尾签、内层的顺序判断。双份操作先核左位，随后核右位，两片阶数不同拒绝。字片与域规则拒收为 422，找不到字片柜原件为 404，柜体错误为 503。登记前拒收的字节没有回执也不会写入柜内。

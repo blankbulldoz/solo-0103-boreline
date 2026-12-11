@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "R1 早轮少亮在晚轮读对后仍可查",
+      "ok": true,
+      "detail": "[{\"pin\": 4, \"rounds\": [1]}]"
+    },
+    {
+      "name": "R2 范围外实测指出矛盾轮号与针号",
+      "ok": true,
+      "detail": "[{\"round\": 1, \"tag\": \"矛盾轮-A\", \"pins\": [7]}]"
+    },
+    {
+      "name": "R3 老记录按全可见处理",
+      "ok": true,
+      "detail": "{\"round\": 1, \"tag\": null, \"scope\": null, \"scope_full\": true, \"expected\": [2, 4], \"missing\": [4], \"extra\": [], \"not_visible\": [], \"contradiction\": [], \"matches\": false}"
+    },
+    {
+      "name": "R4a 可见范围越界拒收 pulse_scope_pin",
+      "ok": true,
+      "detail": "pulse_scope_pin"
+    },
+    {
+      "name": "R4b 可见范围重复拒收 pulse_scope_repeat",
+      "ok": true,
+      "detail": "pulse_scope_repeat"
+    },
+    {
+      "name": "R4c 候选编号重复拒收 plan_candidate_id_dup",
+      "ok": true,
+      "detail": "plan_candidate_id_dup"
+    },
+    {
+      "name": "R4d 候选超过 32 项拒收 plan_candidates",
+      "ok": true,
+      "detail": "plan_candidates"
+    },
+    {
+      "name": "R5 最少 3 轮超出剩余 2 轮时报本班无法核清",
+      "ok": true,
+      "detail": "本班无法核清"
+    }
+  ]
+}

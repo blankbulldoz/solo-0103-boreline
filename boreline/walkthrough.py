@@ -160,10 +160,51 @@ def bench(client):
     expect(client.ok('bench', {'left': raw, 'rounds': rounds})['bench']['matches'], True)
     rounds[1]['seen'] = [2, 6]
     report = client.ok('bench', {'left': raw, 'rounds': rounds})['bench']
-    expect(report['rounds'][1], {'round': 2, 'expected': [2, 4], 'missing': [4], 'extra': [6]})
+    expect(report['rounds'][1], {
+        'round': 2, 'tag': None, 'scope': None, 'scope_full': True,
+        'expected': [2, 4], 'missing': [4], 'extra': [6],
+        'not_visible': [], 'contradiction': [], 'matches': False})
     rounds[1]['seen'] = [2, 2]
     client.reject('bench', {'left': raw, 'rounds': rounds}, 'pulse_repeat')
-    return report
+
+    # 可见范围：范围外的预期不算少亮；范围外的实测使该轮记录自相矛盾。
+    scoped = client.ok('bench', {'left': raw, 'label': '复演-可见范围', 'rounds': [
+        {'light': [1, 3], 'seen': [2], 'scope': [2, 4]},
+        {'light': [1, 3], 'seen': [2, 4], 'scope': [2], 'tag': '边界轮'},
+    ]})['bench']
+    first, second = scoped['rounds']
+    expect((first['missing'], first['not_visible'], first['contradiction']), ([4], [], []))
+    expect((second['missing'], second['not_visible'], second['contradiction']),
+           ([], [4], [4]))
+    group = scoped['review']['groups'][0]
+    expect(group['fewer_lit'], [{'pin': 4, 'rounds': [1]}])
+    pin4 = next(p for p in group['pins'] if p['pin'] == 4)
+    expect(pin4['status'], 'fewer_lit')
+    expect([b['observation'] for b in pin4['basis']], ['missing', 'contradiction'])
+    client.reject('bench', {'left': raw, 'rounds': [
+        {'light': [0], 'seen': [0], 'scope': [99]}]}, 'pulse_scope_pin')
+    client.reject('bench', {'left': raw, 'rounds': [
+        {'light': [0], 'seen': [0], 'scope': [0, 0]}]}, 'pulse_scope_repeat')
+
+    # 补测规划：历史轮只覆盖输出 0，盲区为 1；两张表都能覆盖时取最少 1 轮且编号确定。
+    planned = client.ok('bench-plan', {'left': raw, 'remaining': 2, 'rounds': [
+        {'light': [0, 2], 'seen': [0], 'scope': [0]}],
+        'candidates': [{'id': 'a', 'scope': [1]}, {'id': 'b', 'scope': [1, 2]}]})['plan']
+    expect(planned['blind'], [1])
+    expect((planned['minimum_rounds'], planned['selection'][0]['id'],
+            planned['within_remaining'], planned['feasible']), (1, 'a', True, True))
+    over_budget = client.ok('bench-plan', {'left': raw, 'remaining': 0, 'rounds': [
+        {'light': [0, 1, 2, 3, 4, 5, 6, 7], 'seen': [], 'scope': [0]}],
+        'candidates': [{'id': 'x', 'scope': [1, 2]}, {'id': 'y', 'scope': [3, 4]},
+                       {'id': 'z', 'scope': [5, 6, 7]}]})['plan']
+    expect((over_budget['minimum_rounds'], over_budget['within_remaining'],
+            over_budget['verdict']), (3, False, '本班无法核清'))
+    impossible = client.ok('bench-plan', {'left': raw, 'remaining': 3, 'rounds': [
+        {'light': [0, 2], 'seen': [0], 'scope': [0]}],
+        'candidates': [{'id': 'c', 'scope': [2]}]})['plan']
+    expect((impossible['feasible'], impossible['missing_pins']), (False, [1]))
+    return {'legacy': report, 'scoped': scoped['review'], 'planned': planned,
+            'over_budget': over_budget, 'impossible': impossible}
 
 
 WORKFLOWS = {action.__name__: action for action in

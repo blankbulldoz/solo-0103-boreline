@@ -1,0 +1,5808 @@
+{
+  "ok": true,
+  "artifact": {
+    "version": 2,
+    "bytes": 16274,
+    "receipt": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6",
+    "width": 8192,
+    "identity": "31bc50ec881cdb187ed62fb9c27589ae2bfc05d31ae156e65ee32482d8263d23"
+  },
+  "bench": {
+    "label": "r007-补测规划",
+    "matches": true,
+    "rounds": [
+      {
+        "round": 1,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 2,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 3,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 4,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 5,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 6,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 7,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      },
+      {
+        "round": 8,
+        "tag": null,
+        "scope": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "scope_full": false,
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "missing": [],
+        "extra": [],
+        "not_visible": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "contradiction": [],
+        "matches": true
+      }
+    ],
+    "review": {
+      "groups": [
+        {
+          "group": 1,
+          "light": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "expected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "rounds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "verified": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ],
+          "fewer_lit": [],
+          "more_lit": [],
+          "never_covered": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "contradictions": [],
+          "pins": [
+            {
+              "pin": 1,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 2,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 3,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 4,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 5,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 6,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 7,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 8,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 9,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 10,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 11,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 12,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 13,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 14,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 15,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 16,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 17,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 18,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 19,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 20,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 21,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 22,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 23,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 24,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 25,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 26,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 27,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 28,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 29,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 30,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 31,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 32,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 33,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 34,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 35,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 36,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 37,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 38,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 39,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 40,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 41,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 42,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 43,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 44,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 45,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 46,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 47,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 48,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 49,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 50,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 51,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 52,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 53,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 54,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 55,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 56,
+              "status": "verified",
+              "coverage_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "seen_rounds": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "seen"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "seen"
+                }
+              ]
+            },
+            {
+              "pin": 57,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 58,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 59,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 60,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 61,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 62,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 63,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            },
+            {
+              "pin": 64,
+              "status": "never_covered",
+              "coverage_rounds": [],
+              "seen_rounds": [],
+              "miss_rounds": [],
+              "contradiction_rounds": [],
+              "basis": [
+                {
+                  "round": 1,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 2,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 3,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 4,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 5,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 6,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 7,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                },
+                {
+                  "round": 8,
+                  "tag": null,
+                  "observation": "out_of_scope"
+                }
+              ]
+            }
+          ],
+          "all_verified": false,
+          "clean": true
+        }
+      ],
+      "verified_pins": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "blind_pins": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "contradictions": [],
+      "has_contradiction": false
+    }
+  },
+  "plan": {
+    "blind": [
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "remaining_rounds": 2,
+    "candidates": [
+      {
+        "id": "T1",
+        "scope": [
+          57,
+          58,
+          59,
+          60,
+          61
+        ],
+        "covers": [
+          57,
+          58,
+          59,
+          60,
+          61
+        ]
+      },
+      {
+        "id": "T2",
+        "scope": [
+          57,
+          58,
+          59,
+          62
+        ],
+        "covers": [
+          57,
+          58,
+          59,
+          62
+        ]
+      },
+      {
+        "id": "T3",
+        "scope": [
+          60,
+          61,
+          63,
+          64
+        ],
+        "covers": [
+          60,
+          61,
+          63,
+          64
+        ]
+      },
+      {
+        "id": "S57",
+        "scope": [
+          57
+        ],
+        "covers": [
+          57
+        ]
+      },
+      {
+        "id": "S58",
+        "scope": [
+          58
+        ],
+        "covers": [
+          58
+        ]
+      },
+      {
+        "id": "S59",
+        "scope": [
+          59
+        ],
+        "covers": [
+          59
+        ]
+      },
+      {
+        "id": "S60",
+        "scope": [
+          60
+        ],
+        "covers": [
+          60
+        ]
+      },
+      {
+        "id": "S61",
+        "scope": [
+          61
+        ],
+        "covers": [
+          61
+        ]
+      }
+    ],
+    "feasible": true,
+    "minimum_rounds": 2,
+    "selection": [
+      {
+        "id": "T2",
+        "scope": [
+          57,
+          58,
+          59,
+          62
+        ],
+        "covers": [
+          57,
+          58,
+          59,
+          62
+        ]
+      },
+      {
+        "id": "T3",
+        "scope": [
+          60,
+          61,
+          63,
+          64
+        ],
+        "covers": [
+          60,
+          61,
+          63,
+          64
+        ]
+      }
+    ],
+    "missing_pins": [],
+    "within_remaining": true,
+    "verdict": "可在当班剩余轮数内核清",
+    "reason": "最少需要 2 轮（建议编号：T2、T3），不超过当班剩余 2 轮，实测回来后即可逐针复核。",
+    "planned_only": true
+  }
+}
