@@ -3,6 +3,7 @@ import {Slot} from "./slot.js";
 import {input} from "./operations.js";
 import {show, showRecent} from "./present.js";
 import {saveArtifact} from "./artifact.js";
+import {initHandover} from "./handover.js";
 
 const byId = id => document.getElementById(id);
 const state = byId("state"), result = byId("result"), tools = byId("artifact-buttons"), recent = byId("recent");
@@ -62,6 +63,7 @@ try {
     });
   });
   byId("refresh").addEventListener("click", refresh);
+  initHandover();
   for (const [key, slot] of [["left", left], ["right", right]]) {
     byId(`use-${key}`).addEventListener("click", () => slot.insert(product.wire, `成品 ${product.artifact.receipt.slice(0, 12)}`));
   }

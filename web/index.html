@@ -47,6 +47,21 @@
       <form data-action="fetch"><label class="grow">原件摘要<input id="receipt" minlength="64" maxlength="64" required autocomplete="off" spellcheck="false"></label><button>取回原件</button></form>
       <div id="recent" aria-live="polite"></div>
     </section>
+    <section id="handover" aria-labelledby="handover-heading">
+      <div class="section-head">
+        <h2 id="handover-heading">整排夹具交接件</h2>
+        <span class="handover-badge">BRH1 · 32 站 · 整件限 40 KiB</span>
+      </div>
+      <div class="handover-controls">
+        <button type="button" id="handover-standard" class="primary">生成标准 32 站交接件</button>
+        <label class="file-label">打开收件文件<input type="file" id="handover-file" accept=".brh,.boh,application/octet-stream"></label>
+        <label class="handover-check"><input type="checkbox" id="handover-shelve">核验后登记到本柜</label>
+        <button type="button" id="handover-open" disabled>核验并逐站取回</button>
+        <button type="button" id="handover-download" hidden>再次下载交接件</button>
+      </div>
+      <p id="handover-status" class="loaded" role="status">按「大阶长环两代、大阶疏环环列、大阶直通环列」重复八次生成一件文件；另一端打开即可核对并按站取回字节相同的 BOF。</p>
+      <div id="handover-report" aria-live="polite"></div>
+    </section>
   </main>
 </body>
 </html>

@@ -1,7 +1,9 @@
 """Bounded production workflow examples against an isolated HTTP service."""
 
 from argparse import ArgumentParser
+from base64 import b64decode, b64encode
 from contextlib import contextmanager
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -9,6 +11,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import json
 
+from .handover import ROUTE_LIMIT, canonical_seeds
 from .server import BASE, Server
 
 
@@ -166,8 +169,94 @@ def bench(client):
     return report
 
 
+def _receive_reject(client, file_b64):
+    status, result = client.call('receive', {'file': file_b64})
+    if status != 422 or result.get('ok') is not False:
+        raise RuntimeError(f'篡改交接件应整件拒收：{status} {result}')
+    if result.get('offset') is None:
+        raise RuntimeError(f'拒收必须指出字节位置：{result}')
+    return result
+
+
+def handover(client):
+    # 原柜先有一张可按回执取回的片；交接打包不得影响它。
+    alpha = client.wire('alpha')
+    alpha_receipt = client.ok('shelve', {'left': alpha})['stored']['receipt']
+
+    # 题目规定的 32 站标准路线：四种站依序重复八次，整件不超过 40 KiB。
+    built = client.ok('handover', {'route': 'standard'})
+    meta = built['handover']
+    expect(meta['stations'], 32)
+    expect(meta['blocks'], 4)
+    expect(meta['bytes'] <= ROUTE_LIMIT, True)
+    document = b64decode(built['file'])
+    expect(len(document), meta['bytes'])
+    rows = meta['station_rows']
+    expect([row['order'] for row in rows], list(range(1, 33)))
+    seeds = canonical_seeds()
+    expect([row['receipt'] for row in rows], [sha256(seed.raw).hexdigest() for seed in seeds])
+    dense_rows = [rows[0], rows[1]]
+    expect(dense_rows[0]['identity'], dense_rows[1]['identity'])
+    expect(dense_rows[0]['receipt'] != dense_rows[1]['receipt'], True)
+    expect([row['code'] for row in dense_rows], [2, 1])
+    expect([block['stations'] for block in meta['block_rows']],
+           [[1, 5, 9, 13, 17, 21, 25, 29], [2, 6, 10, 14, 18, 22, 26, 30],
+            [3, 7, 11, 15, 19, 23, 27, 31], [4, 8, 12, 16, 20, 24, 28, 32]])
+
+    # 最后一站换成「有效尾签但环内重复」的坏片：打包即整件拒收并定位到第 32 站。
+    dense = client.wire('dense')
+    dense_flat = client.ok('recode', {'left': dense, 'version': 1})['wire']
+    roles = [('大阶长环·第一代·环列', dense), ('大阶长环·第二代·直列', dense_flat),
+             ('大阶疏环环列', client.wire('sparse')),
+             ('大阶直通环列', client.wire('wide-identity'))]
+    stations = [{'name': name, 'wire': wire} for _ in range(8) for name, wire in roles]
+    stations[-1] = {'name': '第 32 站 · 环内重复坏片', 'wire': client.wire('inner')}
+    bad = client.reject('handover', {'stations': stations}, 'duplicate_pin')
+    expect(bad['offset'], 15)
+    expect(bad['details']['station'], 32)
+    expect('file' in bad, False)
+
+    # 打包失败不留写入：原柜回执仍可照常取回，最近件仍是当初一张。
+    expect(client.ok('fetch', {'receipt': alpha_receipt})['wire'], alpha)
+    expect([row['receipt'] for row in client.ok('cabinet')['recent']], [alpha_receipt])
+
+    # 收件文件改动一处字节：开件整件拒收并给出位置（首部、正文、尾签三种落点）。
+    tamper_offsets = {
+        'magic': 0,
+        'body': len(document) // 2,
+        'outer_tail': len(document) - 1,
+    }
+    tampered = {}
+    for label, offset in tamper_offsets.items():
+        mutated = bytearray(document)
+        mutated[offset] ^= 0x01
+        refusal = _receive_reject(client, b64encode(bytes(mutated)).decode())
+        tampered[label] = {'code': refusal['code'], 'offset': refusal['offset']}
+
+    # 另一端换一个空柜重新打开：不依赖原柜，逐站取回字节一模一样的 BOF。
+    with TemporaryDirectory(prefix='boreline-handover-') as directory:
+        empty_path = Path(directory) / 'empty-cabinet.sqlite3'
+        with workbench(empty_path) as receiver:
+            opened = receiver.ok('receive', {'file': built['file']})
+            expect(len(opened['stations']), 32)
+            for station, seed in zip(opened['stations'], seeds):
+                expect(station['wire'], b64encode(seed.raw).decode('ascii'))
+            last = receiver.ok('handover_station', {'file': built['file'], 'order': 32})
+            expect(last['wire'], b64encode(seeds[-1].raw).decode('ascii'))
+            registered = receiver.ok('receive', {'file': built['file'], 'shelve': True})['registered']
+            expect(len(registered), 4)
+            for row in registered:
+                fetched = receiver.ok('fetch', {'receipt': row['receipt']})
+                expect(fetched['artifact']['receipt'], row['receipt'])
+
+    return {'document_bytes': meta['bytes'], 'sha256': meta['sha256'],
+            'stations': 32, 'unique_blocks': 4, 'tamper_rejections': tampered,
+            'bad_last': {'code': bad['code'], 'offset': bad['offset'], 'station': 32},
+            'empty_cabinet': '32 stations exact; 4 blocks registered and fetched'}
+
+
 WORKFLOWS = {action.__name__: action for action in
-             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench)}
+             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench, handover)}
 
 
 def main():

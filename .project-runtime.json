@@ -49,6 +49,10 @@
     {
       "workflow_id": "bench",
       "command": "python3 -m boreline.walkthrough bench"
+    },
+    {
+      "workflow_id": "handover",
+      "command": "python3 -m boreline.walkthrough handover"
     }
   ]
 }

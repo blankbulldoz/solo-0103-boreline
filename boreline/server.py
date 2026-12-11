@@ -9,9 +9,10 @@ from .assets import asset
 from .cabinet import Cabinet
 from .examples import EXAMPLES, example
 from .faults import Refusal
+from .handover import build_standard
 from .intake import request_json
 from .operations import Workbench
-from .reply import byte_payload, json_reply, respond
+from .reply import byte_payload, download_reply, json_reply, respond
 
 BASE = '/boreline/'
 
@@ -76,6 +77,12 @@ class Handler(BaseHTTPRequestHandler):
             elif route == 'api/cabinet':
                 rows = self.server.workbench.cabinet.recent()
                 json_reply(self, 200, {"ok": True, "recent": rows})
+            elif route == 'api/handover/standard':
+                payload = self.server.workbench.handover({"route": "standard"})
+                json_reply(self, 200, {"ok": True, **payload})
+            elif route == 'api/handover/standard-file':
+                bundle = build_standard()
+                download_reply(self, 200, bundle.raw, "boreline-route-32.brh")
             else:
                 self.missing()
         except Refusal as exc:
