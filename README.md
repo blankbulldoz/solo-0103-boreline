@@ -14,6 +14,7 @@ python3 -m boreline.server
 - 在「制片」输入以 JSON 数组表达的输出针号。第一项是输入 0 的输出。成品可装入任一输入位或保存为文件。
 - 追针可以选输入端或输出端。点亮输入填写 `[0,2]|[1,3]`，每个竖线前后是一轮 JSON 数组。实测栏按轮填写读到的输出集合。
 - 登记回执中的原件摘要可用于原件取回，在浏览器关窗后依然有效。最近件列表显示最近 12 件。
+- 「交接时点」按交接顺序写 JSON 数组，例如 `[{"input":{"shift":[0,4096,1]}},{"output":{"swap":[0,8192]}},{"input":{"restore":true}}]`，即可建出 40 KiB 以内的交接文件并下载。交接文件区块载入该文件后，选择换标前或任一次交接的时点，即可按当时两端实际贴的号追针，导出该时点的环列或直列片；导出前会复读两代并核对追针结果。
 
 构建和真实入口复演：
 
@@ -22,6 +23,6 @@ python3 -m compileall -q boreline
 python3 -m boreline.walkthrough
 ```
 
-单独复演可在命令后加 `mint`、`inspect`、`trace`、`compare`、`cascade`、`reverse`、`recode`、`shelve`、`fetch` 或 `bench`。命令起临时本机服务，对起始和边界输入检查可观测结果。仓内不含额外依赖，正式自动化测试延后。
+单独复演可在命令后加 `mint`、`inspect`、`trace`、`compare`、`cascade`、`reverse`、`recode`、`shelve`、`fetch`、`bench` 或 `handover`。命令起临时本机服务，对起始和边界输入检查可观测结果。`handover` 在发送端建出文件，再以空字片柜重开接收端，只凭该文件追针、导出并复读拒发版本。仓内不含额外依赖，正式自动化测试延后。
 
 [字片格式及 HTTP 接口](docs/wire.md)

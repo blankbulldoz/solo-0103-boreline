@@ -3,6 +3,7 @@ import {Slot} from "./slot.js";
 import {input} from "./operations.js";
 import {show, showRecent} from "./present.js";
 import {saveArtifact} from "./artifact.js";
+import {mount as mountHandover} from "./handover.js";
 
 const byId = id => document.getElementById(id);
 const state = byId("state"), result = byId("result"), tools = byId("artifact-buttons"), recent = byId("recent");
@@ -40,7 +41,10 @@ async function run(action) {
     if (current !== controller) return;
     show(result, response);
     status("已完成");
-    if (response.wire) { product = response; tools.hidden = false; }
+    if (response.wire || response.handover_wire) { product = response; tools.hidden = false; }
+    byId("download-handover").hidden = !response.handover_wire;
+    byId("download").hidden = !response.wire;
+    for (const id of ["use-left", "use-right"]) byId(id).hidden = !response.wire;
     if (action === "shelve") { byId("receipt").value = response.stored.receipt; await refresh(); }
   } catch (error) {
     if (current !== controller) return;
@@ -66,6 +70,11 @@ try {
     byId(`use-${key}`).addEventListener("click", () => slot.insert(product.wire, `成品 ${product.artifact.receipt.slice(0, 12)}`));
   }
   byId("download").addEventListener("click", () => saveArtifact(product.wire, product.artifact.receipt));
+  byId("download-handover").addEventListener("click", () => product.handover_wire &&
+    saveArtifact(product.handover_wire, `handover-${product.handover.receipt.slice(0, 12)}`));
+  mountHandover();
+  byId("download").hidden = true;
+  byId("download-handover").hidden = true;
 } catch (error) {
   status("工位载入失败", true);
   result.textContent = error.message;

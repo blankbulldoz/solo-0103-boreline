@@ -12,6 +12,14 @@ export function input(action, left, right) {
     catch { throw new Error("针号请填写为 JSON 数组。"); }
     return data;
   }
+  if (action === "handout") {
+    if (!left.wire) throw new Error("请先装入左位字片。");
+    data.left = left.wire;
+    try { data.stages = JSON.parse(field("handover-spec").value); }
+    catch { throw new Error("交接时点请填写为 JSON 数组。"); }
+    if (!Array.isArray(data.stages)) throw new Error("交接时点请填写为 JSON 数组。");
+    return data;
+  }
   if (action === "fetch") return {receipt: field("receipt").value.trim()};
   if (!left.wire) throw new Error("请先装入左位字片。");
   data.left = left.wire;

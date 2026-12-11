@@ -92,7 +92,7 @@
     {
       "id": "browser",
       "name": "浏览器工作位",
-      "owns": "双位字片、拒绝展示及成品接回",
+      "owns": "双位字片、拒绝展示、成品接回与交接文件接收",
       "paths": [
         "web/index.html",
         "web/workbench.js",
@@ -102,7 +102,16 @@
         "web/network.js",
         "web/artifact.js",
         "web/present.js",
-        "web/workbench.css"
+        "web/workbench.css",
+        "web/handover.js"
+      ]
+    },
+    {
+      "id": "handover",
+      "name": "交接文件",
+      "owns": "自足换标历史、按时点追针与导出、整版拒发",
+      "paths": [
+        "boreline/handover.py"
       ]
     }
   ],
@@ -304,6 +313,26 @@
         "对读信号"
       ],
       "verification": "python3 -m boreline.walkthrough bench"
+    },
+    {
+      "id": "handover",
+      "name": "交接",
+      "entry": "POST /boreline/api/handout",
+      "success": "一个 40 KiB 内的文件在空柜接收端按各时点追针并导出两代同义字片",
+      "failure": "待贴号撞保留号整版拒发且原文件与已签发版本仍可用",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "handover"
+      ],
+      "steps": [
+        "核验原片",
+        "编码换标历史",
+        "空柜重开并复读"
+      ],
+      "verification": "python3 -m boreline.walkthrough handover"
     }
   ],
   "complexity": {

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+import base64
 import json
 
 from .server import BASE, Server
@@ -166,8 +167,56 @@ def bench(client):
     return report
 
 
+def handover(path, receiving):
+    """Send one handover file; reopen a workbench with an empty cabinet to receive."""
+    with workbench(path) as client:
+        raw = client.wire('dense')
+        base = client.ok('inspect', {'left': raw})['artifact']
+        expect(base['width'], 8192)
+        stages = [{'input': {'shift': [0, 4096, 1]}},
+                  {'output': {'swap': [0, 8192]}},
+                  {'input': {'restore': True}}]
+        made = client.ok('handout', {'left': raw, 'stages': stages})
+        expect(made['handover']['bytes'] <= 40 * 1024, True)
+        expect(made['handover']['width'], 8192)
+        Path(receiving).write_bytes(base64.b64decode(made['handover_wire']))
+        only_file = Path(receiving).read_bytes()
+    # Receiver starts from a fresh workbench and its own empty cabinet.
+    with workbench(Path(receiving).with_suffix('.sqlite3')) as receiver:
+        client = receiver
+        expect(client.ok('cabinet')['recent'], [])
+        file = base64.b64encode(only_file).decode('ascii')
+        expect(client.ok('handinspect', {'handover': file})['handover']['width'], 8192)
+        seen = []
+        for stage in range(4):
+            report = client.ok('handtrace',
+                               {'handover': file, 'stage': stage, 'side': 'in', 'pin': 0})['trace']
+            seen.append(report['opposite'])
+        expect(seen, [1, 2, 3, 0])
+        second = client.ok('handartifact', {'handover': file, 'stage': 2, 'version': 2})
+        first = client.ok('handartifact', {'handover': file, 'stage': 2, 'version': 1})
+        expect(first['artifact']['identity'], second['artifact']['identity'])
+        checked = client.ok('trace', {'left': second['wire'], 'side': 'in', 'pin': 0})['trace']
+        expect(checked['opposite'], 3)
+        refusal = client.reject('handnext', {'handover': file,
+                                             'stage': {'input': {'changes': [[1, 0]], 'keep': [1]}}},
+                                'label_reserved')
+        expect((refusal['side'], refusal['label']), ('input', 1))
+        # The refused edition leaves the untouched file and its issued stages traceable.
+        with TemporaryDirectory(prefix='boreline-receiver-') as spare:
+            with workbench(Path(spare) / 'cabinet.sqlite3') as reopened:
+                expect(reopened.ok('handinspect', {'handover': file})['handover']['receipt'],
+                       made['handover']['receipt'])
+                again = reopened.ok('handartifact', {'handover': file, 'stage': 2, 'version': 2})
+                expect(again['artifact'], second['artifact'])
+                expect(reopened.ok('handtrace', {'handover': file, 'stage': 3, 'side': 'in',
+                                                 'pin': 0})['trace']['opposite'], 0)
+        return {'bytes': made['handover']['bytes'], 'traced': seen, 'refused': refusal['message']}
+
+
 WORKFLOWS = {action.__name__: action for action in
-             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench)}
+             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench,
+              handover)}
 
 
 def main():
@@ -179,6 +228,8 @@ def main():
             path = Path(directory) / 'cabinet.sqlite3'
             if action == 'fetch':
                 data = fetch(path)
+            elif action == 'handover':
+                data = handover(path, Path(directory) / 'handover.bhl')
             else:
                 with workbench(path) as client:
                     data = WORKFLOWS[action](client)
