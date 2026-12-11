@@ -30,5 +30,12 @@ button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover,.file-labe
 #result{overflow:auto;max-height:410px;overflow-wrap:anywhere} #result dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px} #result dt{color:#c2d9ca;font-size:.84rem} #result dd{margin:0;font-family:var(--mono);font-size:.87rem} #result pre{white-space:pre-wrap;font:inherit;margin:.35rem 0}#result details{margin:8px 0}
 #artifact-buttons{margin-top:14px} [hidden]{display:none!important}
 #recent{margin-top:14px} #recent .receipt{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;font-family:var(--mono);font-size:.83rem;margin:5px 0}
+.route-add{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}.route-add select{flex:1;min-width:min(180px,100%)}
+.route-legs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px;max-height:180px;overflow:auto}
+.route-legs li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
+.route-legs li button{padding:2px 8px;font-size:.78rem}
+.station-sheets{margin-top:12px;padding-top:10px;border-top:1px solid #5c756b}
+.station-sheets .receipt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:5px 0;font-family:var(--mono);font-size:.82rem}
+.station-sheets button{padding:3px 9px;font-size:.78rem}
 @media(max-width:780px){.bench-grid{grid-template-columns:1fr}.mast{gap:10px}.slot-controls{align-items:start;flex-direction:column}}
 @media(max-width:520px){main{padding:14px 10px}.slot-pair{grid-template-columns:1fr}.mast{padding-inline:12px;font-size:.83rem}.slot-controls{flex-direction:row;align-items:center}}

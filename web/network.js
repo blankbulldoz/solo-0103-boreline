@@ -11,7 +11,12 @@ export async function request(route, data, signal) {
     throw new Error("工位没有返回可读回执。");
   }
   if (!response.ok || !result.ok) {
-    throw new Error(result.offset === undefined ? result.message : `${result.message} 字节位置 ${result.offset}。`);
+    const where = result.station === undefined ? "" : `第 ${result.station} 站 · `;
+    const offset = result.offset === undefined ? "" : ` 字节位置 ${result.offset}。`;
+    const error = new Error(`${where}${result.message}${offset}`);
+    error.refusal = result;
+    error.station = result.station;
+    throw error;
   }
   return result;
 }

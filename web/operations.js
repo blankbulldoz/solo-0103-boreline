@@ -2,7 +2,21 @@ import {rounds} from "./bench.js";
 
 const field = id => document.getElementById(id);
 const withRight = new Set(["compare", "cascade"]);
-const versioned = new Set(["mint", "cascade", "reverse", "recode"]);
+const versioned = new Set(["mint", "cascade", "route", "reverse", "recode"]);
+
+export function routeData(left, right, legWires) {
+  const wires = [...legWires];
+  if (left.wire) wires.push(left.wire);
+  if (right.wire) wires.push(right.wire);
+  if (!wires.length) throw new Error("请先按顺序加入路线字片。");
+  const text = field("keep").value.trim();
+  const keep = text ? text.split(/[\s,，、]+/).filter(Boolean).map(part => {
+    const station = Number(part);
+    if (!Number.isInteger(station)) throw new Error("点名站号请填整数，用逗号或空格隔开。");
+    return station;
+  }) : [];
+  return {route: wires, keep, version: Number(field("version").value)};
+}
 
 export function input(action, left, right) {
   const data = {};

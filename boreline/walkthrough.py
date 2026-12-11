@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
+from time import perf_counter
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import json
@@ -109,6 +110,100 @@ def cascade(client):
     return {'canceled': blank['artifact'], 'ordered': first['parents']}
 
 
+def _route(client, legs, keep=None, version=2):
+    data = {'route': [client.wire(leg) for leg in legs], 'version': version}
+    if keep is not None:
+        data['keep'] = keep
+    return data
+
+
+def _prefix_receipt(client, legs, station, version=2):
+    """The sheet a station-by-station run holds after that station, recomposed."""
+    return client.ok('route', _route(client, legs[:station], version=version))['artifact']['receipt']
+
+
+def route(client):
+    # One ordered sixteen-station route: the wide long ring and its reverse.
+    legs = ['dense' if index % 2 == 0 else 'dense-back' for index in range(16)]
+    keep = [2, 7, 15]
+    started = perf_counter()
+    delivered = client.ok('route', _route(client, legs, keep))
+    expect([entry['station'] for entry in delivered['stations']], keep)
+    product_raw = delivered['wire']
+    kept_raw = {entry['station']: entry['wire'] for entry in delivered['stations']}
+    # Keep the delivered product and each named station sheet, then read them
+    # back by exact original receipt and check the bytes survive the cabinet.
+    product_receipt = client.ok('shelve', {'left': product_raw})['stored']['receipt']
+    kept_receipts = {station: client.ok('shelve', {'left': raw})['stored']['receipt']
+                     for station, raw in kept_raw.items()}
+    expect(client.ok('fetch', {'receipt': product_receipt})['wire'], product_raw)
+    for station, receipt in kept_receipts.items():
+        expect(client.ok('fetch', {'receipt': receipt})['wire'], kept_raw[station])
+        summary = client.ok('inspect', {'left': kept_raw[station]})['artifact']
+        expect(summary['receipt'], receipt)
+        # Each kept sheet must re-read as the ordered prefix product of its
+        # own route segment, not as some later or all-station composition.
+        expect(summary['receipt'], _prefix_receipt(client, legs, station))
+    expect(client.ok('inspect', {'left': product_raw})['artifact']['receipt'],
+           _prefix_receipt(client, legs, 16))
+    elapsed = perf_counter() - started
+    expect(elapsed < 1.0, True)
+
+    # Same route, station 7 replaced by a same-order sheet whose only change
+    # is that positions 0 and 1 are exchanged, then stations 7 and 8 swapped.
+    replaced = list(legs)
+    replaced[6] = 'dense-swap01'
+    replaced[6], replaced[7] = replaced[7], replaced[6]
+    altered = client.ok('route', _route(client, replaced, keep))
+    expect(altered['wire'] != delivered['wire'], True)
+    expect(altered['artifact']['receipt'] != delivered['artifact']['receipt'], True)
+    before = {entry['station']: entry['artifact']['receipt'] for entry in delivered['stations']}
+    after = {entry['station']: entry['artifact']['receipt'] for entry in altered['stations']}
+    # The swapped segment pair both differ in wiring, but they can be inverse
+    # partners whose prefix ends up identical; make sure at least one kept
+    # station carries the real order, and that every kept sheet matches its
+    # own route's ordered prefix.
+    expect(before[7] != after[7] or before[15] != after[15], True)
+    for order, entries in (('first', delivered['stations']), ('second', altered['stations'])):
+        for entry in entries:
+            legs_for = legs if order == 'first' else replaced
+            expect(entry['artifact']['receipt'], _prefix_receipt(client, legs_for, entry['station']))
+
+    # A tail-valid but inner-broken sheet at station 12: only the failing
+    # station and its refusal evidence come back, with no early station sheet
+    # that could be taken for this run's product.
+    broken = list(legs)
+    broken[11] = 'dense-inner'
+    refusal = client.reject('route', _route(client, broken, keep), 'duplicate_pin')
+    expect(refusal['station'], 12)
+    expect('wire' in refusal or 'stations' in refusal or 'artifact' in refusal, False)
+
+    # Another operator running the original two-segment cascade at the same
+    # time still gets the correct ordered result.
+    baseline = client.ok('cascade', {'left': client.wire('alpha'), 'right': client.wire('beta')})
+    outcomes = {}
+
+    def parallel_route():
+        outcomes['route'] = client.call('route', _route(client, broken, keep))
+
+    def parallel_cascade():
+        outcomes['cascade'] = client.call('cascade', {
+            'left': client.wire('alpha'), 'right': client.wire('beta')})
+
+    threads = [Thread(target=parallel_route), Thread(target=parallel_cascade)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    expect(outcomes['route'][0], 422)
+    expect(outcomes['cascade'][1]['wire'], baseline['wire'])
+
+    return {'product': delivered['artifact'], 'kept': kept_receipts, 'seconds': round(elapsed, 3),
+            'altered': {'product': altered['artifact'], 'kept': after},
+            'refused': refusal, 'parallel': baseline['artifact']}
+
+
+
 def reverse(client):
     raw = client.wire('alpha')
     result = client.ok('reverse', {'left': raw})
@@ -167,7 +262,7 @@ def bench(client):
 
 
 WORKFLOWS = {action.__name__: action for action in
-             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench)}
+             (mint, inspect, trace, compare, cascade, route, reverse, recode, shelve, fetch, bench)}
 
 
 def main():

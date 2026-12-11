@@ -32,6 +32,17 @@
           <button type="button" data-action="inspect" class="primary">核验左位</button><button type="button" data-action="compare">对照两位</button><button type="button" data-action="cascade">左接右</button>
           <button type="button" data-action="reverse">左位反向</button><button type="button" data-action="recode">左位换代</button><button type="button" data-action="shelve">登记左位</button>
         </div>
+        <section class="control-group" id="route-panel"><h3>有序路线</h3>
+          <p class="idle">按交付顺序加入整条路线，点名要留的站；一次提交取回成品与各站字片。</p>
+          <div class="route-add">
+            <select id="route-example" aria-label="路线内置字片"></select><button type="button" id="route-add-example">加入内置</button>
+            <label class="file-label">载入文件<input type="file" id="route-file" accept=".bof,application/octet-stream"></label>
+            <button type="button" id="route-add-left">由左位加入</button><button type="button" id="route-add-right">由右位加入</button>
+            <button type="button" id="route-clear">清空路线</button>
+          </div>
+          <ol id="route-legs" class="route-legs" aria-live="polite"></ol>
+          <form data-action="route"><label class="grow">点名要留的站号（1 起，逗号或空格隔开）<input id="keep" placeholder="例如 2, 7, 15"></label><button class="primary">整条提交</button></form>
+        </section>
         <section class="control-group"><h3>追针</h3><form data-action="trace"><label>起始端<select id="side"><option value="in">输入端</option><option value="out">输出端</option></select></label><label>针号<input id="pin" type="number" min="0" max="16383" required value="0"></label><button>追查</button></form></section>
         <section class="control-group"><h3>制片</h3><form data-action="mint"><label class="grow">按输入顺序填写输出针号<input id="pins" required value="[1,2,0,4,3,5,6,7]"></label><button>制片</button></form></section>
         <section class="control-group"><h3>分轮点亮</h3><form data-action="bench" class="pulses"><label>点亮输入<input id="light" required value="[0,2]|[1,3]"></label><label>实测输出<input id="seen" required value="[0,1]|[2,4]"></label><button>核对读数</button></form></section>

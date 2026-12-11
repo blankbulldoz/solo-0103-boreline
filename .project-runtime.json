@@ -31,6 +31,10 @@
       "command": "python3 -m boreline.walkthrough cascade"
     },
     {
+      "workflow_id": "route",
+      "command": "python3 -m boreline.walkthrough route"
+    },
+    {
       "workflow_id": "reverse",
       "command": "python3 -m boreline.walkthrough reverse"
     },

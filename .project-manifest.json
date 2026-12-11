@@ -98,6 +98,7 @@
         "web/workbench.js",
         "web/slot.js",
         "web/operations.js",
+        "web/route.js",
         "web/bench.js",
         "web/network.js",
         "web/artifact.js",
@@ -204,6 +205,27 @@
         "生成并复读"
       ],
       "verification": "python3 -m boreline.walkthrough cascade"
+    },
+    {
+      "id": "route",
+      "name": "有序路线串接",
+      "entry": "POST /boreline/api/route",
+      "success": "整条路线成品与点名站自起点接过来的字片可分别复读",
+      "failure": "任一段损坏时只报该站拒绝证据，不发布成品或早期站片",
+      "module_ids": [
+        "transport",
+        "envelope",
+        "representation",
+        "wiring",
+        "derive",
+        "browser"
+      ],
+      "steps": [
+        "按交付顺序核验每段",
+        "点名站并合成整条路线",
+        "返回成品与各站字片"
+      ],
+      "verification": "python3 -m boreline.walkthrough route"
     },
     {
       "id": "reverse",
@@ -318,7 +340,8 @@
       "atomic_deposit",
       "exact_retrieval",
       "set_observation",
-      "structured_refusal"
+      "structured_refusal",
+      "lineage"
     ]
   }
 }
