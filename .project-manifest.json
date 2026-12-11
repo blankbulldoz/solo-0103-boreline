@@ -90,6 +90,14 @@
       ]
     },
     {
+      "id": "recover",
+      "name": "记录反求",
+      "owns": "轮次签名、互换类、矛盾证据与补测建议",
+      "paths": [
+        "boreline/recover.py"
+      ]
+    },
+    {
       "id": "browser",
       "name": "浏览器工作位",
       "owns": "双位字片、拒绝展示及成品接回",
@@ -304,6 +312,26 @@
         "对读信号"
       ],
       "verification": "python3 -m boreline.walkthrough bench"
+    },
+    {
+      "id": "derive",
+      "name": "反求字片",
+      "entry": "POST /boreline/api/derive",
+      "success": "唯一时交付可登记字片并逐轮复核，多解时给出互换针与补测建议",
+      "failure": "记录打架只给可复查矛盾，不发成品",
+      "module_ids": [
+        "transport",
+        "representation",
+        "wiring",
+        "envelope",
+        "recover"
+      ],
+      "steps": [
+        "回退夹具位移",
+        "编制轮次签名",
+        "判定唯一、多解或矛盾"
+      ],
+      "verification": "python3 -m boreline.walkthrough derive"
     }
   ],
   "complexity": {

@@ -2,7 +2,7 @@ import {rounds} from "./bench.js";
 
 const field = id => document.getElementById(id);
 const withRight = new Set(["compare", "cascade"]);
-const versioned = new Set(["mint", "cascade", "reverse", "recode"]);
+const versioned = new Set(["mint", "cascade", "reverse", "recode", "derive"]);
 
 export function input(action, left, right) {
   const data = {};
@@ -13,6 +13,10 @@ export function input(action, left, right) {
     return data;
   }
   if (action === "fetch") return {receipt: field("receipt").value.trim()};
+  if (action === "derive") {
+    data.rounds = rounds(field("derive-light").value, field("derive-seen").value);
+    return data;
+  }
   if (!left.wire) throw new Error("请先装入左位字片。");
   data.left = left.wire;
   if (withRight.has(action)) {

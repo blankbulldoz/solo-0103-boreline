@@ -4,7 +4,22 @@ const labels = {
   comparison:"对照", same_bytes:"原件一致", same_wiring:"接线一致", rings:"相对错位环", moved:"移位针数",
   trace:"追针", side:"起始端", pin:"起始针", opposite:"对端针", bench:"点亮核对", matches:"符合预期",
   rounds:"分轮结果", round:"轮次", expected:"预期输出", missing:"缺失读数", extra:"额外读数",
+  status:"反求结论", fixture_shift:"夹具后挪针数", check:"逐轮复核", expected_seen:"预期夹具实测",
+  contradictions:"可复查矛盾", kind:"矛盾类型", signature:"轮次签名",
+  inputs:"同类输入针", outputs:"同类输出针", input_count:"输入针数", output_count:"输出针数",
+  message:"说明", balanced:"两端数量相等", lit:"点亮针数", seen:"实测针数",
+  ambiguous_classes:"仍可互换的针类", ambiguous_class_count:"互换类数量", swap_pairs:"两两互换对数",
+  solution_count:"等价接线数", suggestion:"继续区分的补测建议",
+  local_wirings:"类内接法数", size:"类内针数", bit:"补测位", light:"点亮输入", results:"各组反求结果",
 };
+
+const statusText = {unique:"接线唯一（已交付字片）", ambiguous:"证据不足（仍可互换）", conflict:"记录打架（不发成品）"};
+const ARRAY_PREVIEW = 24;
+
+function arrayText(value) {
+  if (value.length <= ARRAY_PREVIEW) return JSON.stringify(value);
+  return `${JSON.stringify(value.slice(0, ARRAY_PREVIEW))} … 共 ${value.length} 项`;
+}
 
 function rows(values) {
   const list = document.createElement("dl");
@@ -21,7 +36,9 @@ function rows(values) {
       detail.append(rows(value));
     } else {
       detail.textContent = value === true ? "是" : value === false ? "否" :
-        value === "in" ? "输入端" : value === "out" ? "输出端" : Array.isArray(value) ? JSON.stringify(value) : value;
+        value === "in" ? "输入端" : value === "out" ? "输出端" :
+        key === "status" ? (statusText[value] ?? value) :
+        Array.isArray(value) ? arrayText(value) : value;
     }
     list.append(term, detail);
   }

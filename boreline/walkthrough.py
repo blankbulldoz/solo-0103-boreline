@@ -166,8 +166,50 @@ def bench(client):
     return report
 
 
+def derive(client):
+    from random import Random
+    rng = Random(20261211)
+    width = 1024
+    permutation = list(range(width))
+    rng.shuffle(permutation)
+    rounds = []
+    for bit in range(10):
+        light = [pin for pin in range(width) if (pin >> bit) & 1]
+        seen = sorted((permutation[pin] + 1) % width for pin in light)
+        rounds.append({'light': light, 'seen': seen})
+    unique = client.ok('derive', {'rounds': rounds})
+    expect(unique['status'], 'unique')
+    expect(unique['check']['matches'], True)
+    expect(unique['fixture_shift'], 1)
+    # 成品必须能直接登记，并经外封核验回到同一接线。
+    stored = client.ok('shelve', {'left': unique['wire']})['stored']
+    expect(stored['identity'], unique['artifact']['identity'])
+    # 缺最后一轮：唯一变多解，标出可互换针并给出一轮可执行的补测建议。
+    partial = client.ok('derive', {'rounds': rounds[:-1]})
+    expect(partial['status'], 'ambiguous')
+    expect(partial['ambiguous_class_count'], 512)
+    expect(len(partial['suggestion']), 1)
+    suggested = partial['suggestion'][0]
+    follow = {'light': suggested['light'],
+              'seen': sorted((permutation[pin] + 1) % width for pin in suggested['light'])}
+    settled = client.ok('derive', {'rounds': rounds[:-1] + [follow]})
+    expect(settled['status'], 'unique')
+    expect(settled['wire'], unique['wire'])
+    # 数量不变的单点篡改必须报矛盾且不发成品。
+    tampered = [dict(row) for row in rounds]
+    target = next(row for row in tampered if 2 in row['seen'])
+    replacement = next(value for value in range(width) if value not in target['seen'])
+    target['seen'] = [replacement if value == 2 else value for value in target['seen']]
+    conflict = client.ok('derive', {'stacks': [rounds, tampered]})
+    expect([item['status'] for item in conflict['results']], ['unique', 'conflict'])
+    expect('wire' in conflict['results'][1], False)
+    expect(all(row['balanced'] for row in conflict['results'][1]['rounds']), True)
+    return {'unique': unique['artifact']['identity'], 'partial_classes': partial['ambiguous_class_count'],
+            'conflicts': len(conflict['results'][1]['contradictions'])}
+
+
 WORKFLOWS = {action.__name__: action for action in
-             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench)}
+             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench, derive)}
 
 
 def main():
