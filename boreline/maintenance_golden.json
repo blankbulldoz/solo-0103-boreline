@@ -1,0 +1,161 @@
+{
+  "captured_against": "pristine initial workbench (pre codec-registry reorg)",
+  "corpus_order": [
+    "long",
+    "syn",
+    "short",
+    "inner"
+  ],
+  "families": {
+    "inner": {
+      "example": "inner",
+      "inspect": {
+        "code": "duplicate_pin",
+        "message": "左位 · 同一针号在环列中重复。",
+        "offset": 15,
+        "ok": false
+      },
+      "inspect_status": 422,
+      "shelve": {
+        "code": "duplicate_pin",
+        "message": "左位 · 同一针号在环列中重复。",
+        "offset": 15,
+        "ok": false
+      },
+      "shelve_status": 422,
+      "wire_bytes": 20,
+      "wire_sha256": "bfae7cd2373aa9543752562311c0f4fd81980a729892b5285a487ae850c9cbe1"
+    },
+    "long": {
+      "example": "dense",
+      "inspect": {
+        "artifact": {
+          "bytes": 16274,
+          "identity": "31bc50ec881cdb187ed62fb9c27589ae2bfc05d31ae156e65ee32482d8263d23",
+          "receipt": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6",
+          "version": 2,
+          "width": 8192
+        },
+        "ok": true
+      },
+      "inspect_status": 200,
+      "shelve": {
+        "ok": true,
+        "stored": {
+          "bytes": 16274,
+          "created": true,
+          "identity": "31bc50ec881cdb187ed62fb9c27589ae2bfc05d31ae156e65ee32482d8263d23",
+          "receipt": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6",
+          "version": 2,
+          "width": 8192
+        }
+      },
+      "shelve_status": 200,
+      "wire_bytes": 16274,
+      "wire_sha256": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6"
+    },
+    "short": {
+      "example": "short",
+      "inspect": {
+        "code": "frame_size",
+        "message": "左位 · 实际字片长度与声明不符。",
+        "offset": 22,
+        "ok": false
+      },
+      "inspect_status": 422,
+      "shelve": {
+        "code": "frame_size",
+        "message": "左位 · 实际字片长度与声明不符。",
+        "offset": 22,
+        "ok": false
+      },
+      "shelve_status": 422,
+      "wire_bytes": 22,
+      "wire_sha256": "837a9dd60b5d97215d01515335354d4da270726ea550d09b05ac586af426cfb7"
+    },
+    "syn": {
+      "example": "alpha",
+      "inspect": {
+        "artifact": {
+          "bytes": 23,
+          "identity": "af5fdcc9ebb0ba8853109e5d73da3183161d16d04f2af53d153cb13a06ebef44",
+          "receipt": "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215",
+          "version": 2,
+          "width": 8
+        },
+        "ok": true
+      },
+      "inspect_status": 200,
+      "shelve": {
+        "ok": true,
+        "stored": {
+          "bytes": 23,
+          "created": true,
+          "identity": "af5fdcc9ebb0ba8853109e5d73da3183161d16d04f2af53d153cb13a06ebef44",
+          "receipt": "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215",
+          "version": 2,
+          "width": 8
+        }
+      },
+      "shelve_status": 200,
+      "wire_bytes": 23,
+      "wire_sha256": "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215"
+    }
+  },
+  "items": 96,
+  "lanes": 4,
+  "pre_reorg_mutant_gate": {
+    "http": "RemoteDisconnected: Remote end closed connection without response",
+    "in_process": "RuntimeError: encoded artifact failed exact round trip"
+  },
+  "python": "3.11.2",
+  "restart_fetch": {
+    "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215": {
+      "artifact": {
+        "bytes": 23,
+        "identity": "af5fdcc9ebb0ba8853109e5d73da3183161d16d04f2af53d153cb13a06ebef44",
+        "receipt": "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215",
+        "version": 2,
+        "width": 8
+      },
+      "status": 200,
+      "wire_bytes": 23,
+      "wire_sha256": "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215"
+    },
+    "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6": {
+      "artifact": {
+        "bytes": 16274,
+        "identity": "31bc50ec881cdb187ed62fb9c27589ae2bfc05d31ae156e65ee32482d8263d23",
+        "receipt": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6",
+        "version": 2,
+        "width": 8192
+      },
+      "status": 200,
+      "wire_bytes": 16274,
+      "wire_sha256": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6"
+    }
+  },
+  "restart_recent": [
+    {
+      "bytes": 16274,
+      "identity": "31bc50ec881cdb187ed62fb9c27589ae2bfc05d31ae156e65ee32482d8263d23",
+      "receipt": "36e4489887fabd8c6af52189200aaae98b6df859e9f762c5cce2ca6b808605e6",
+      "version": 2,
+      "width": 8192
+    },
+    {
+      "bytes": 23,
+      "identity": "af5fdcc9ebb0ba8853109e5d73da3183161d16d04f2af53d153cb13a06ebef44",
+      "receipt": "0c243eab13fefda74f66e437a546682f2a8b2a983f5a80aa86681a43f5768215",
+      "version": 2,
+      "width": 8
+    }
+  ],
+  "schema": "boreline-maintenance-golden/1",
+  "stress_meta": {
+    "calls": 192,
+    "elapsed_s": 0.2943,
+    "max_ms": 24.636,
+    "p95_ms_nearest_rank": 13.249
+  }
+}

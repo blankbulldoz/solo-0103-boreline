@@ -30,5 +30,17 @@ button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover,.file-labe
 #result{overflow:auto;max-height:410px;overflow-wrap:anywhere} #result dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px} #result dt{color:#c2d9ca;font-size:.84rem} #result dd{margin:0;font-family:var(--mono);font-size:.87rem} #result pre{white-space:pre-wrap;font:inherit;margin:.35rem 0}#result details{margin:8px 0}
 #artifact-buttons{margin-top:14px} [hidden]{display:none!important}
 #recent{margin-top:14px} #recent .receipt{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;font-family:var(--mono);font-size:.83rem;margin:5px 0}
-@media(max-width:780px){.bench-grid{grid-template-columns:1fr}.mast{gap:10px}.slot-controls{align-items:start;flex-direction:column}}
+.editions{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:16px;margin-bottom:16px}
+.editions .section-head>span{font-size:.8rem;color:var(--muted)}
+.edition-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edition-card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:linear-gradient(180deg,#e1ebe3,var(--white) 62%)}
+.edition-card:nth-child(2){background:linear-gradient(180deg,#f5e8d4,var(--white) 62%)}
+.edition-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.edition-head h3{margin:0;font-size:.95rem}
+.edition-owner{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.edition-shape{font-size:.85rem;margin-bottom:8px}
+.edition-select{margin:0 0 8px;padding-left:1.15em;font-size:.82rem;color:var(--muted)}
+.edition-select li{margin:3px 0}
+.edition-gate{font-size:.82rem;border-top:1px dashed var(--line);padding-top:8px;color:var(--teal)}
+@media(max-width:780px){.bench-grid{grid-template-columns:1fr}.mast{gap:10px}.slot-controls{align-items:start;flex-direction:column}.edition-cards{grid-template-columns:1fr}}
 @media(max-width:520px){main{padding:14px 10px}.slot-pair{grid-template-columns:1fr}.mast{padding-inline:12px;font-size:.83rem}.slot-controls{flex-direction:row;align-items:center}}

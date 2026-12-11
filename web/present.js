@@ -45,3 +45,37 @@ export function showRecent(root, recent, select) {
     root.append(line);
   }
 }
+
+export function showEditions(root, editions) {
+  root.replaceChildren();
+  const grid = document.createElement("div");
+  grid.className = "edition-cards";
+  for (const edition of editions) {
+    const card = document.createElement("article");
+    card.className = "edition-card";
+    const head = document.createElement("div");
+    head.className = "edition-head";
+    const title = document.createElement("h3");
+    title.textContent = `${edition.name} · 代号 ${edition.version}`;
+    const owner = document.createElement("span");
+    owner.className = "edition-owner";
+    owner.textContent = edition.owner;
+    head.append(title, owner);
+    const shape = document.createElement("p");
+    shape.className = "edition-shape";
+    shape.textContent = edition.representation;
+    const selection = document.createElement("ul");
+    selection.className = "edition-select";
+    for (const item of edition.selection) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      selection.append(li);
+    }
+    const gate = document.createElement("p");
+    gate.className = "edition-gate";
+    gate.textContent = `接线验收：${edition.roundtrip_gate}`;
+    card.append(head, shape, selection, gate);
+    grid.append(card);
+  }
+  root.append(grid);
+}

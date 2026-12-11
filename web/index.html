@@ -42,6 +42,10 @@
         <div id="artifact-buttons" hidden><button id="use-left">装入左位</button><button id="use-right">装入右位</button><button id="download" class="primary">下载字片</button></div>
       </section>
     </div>
+    <section class="editions" aria-labelledby="editions-heading">
+      <div class="section-head"><h2 id="editions-heading">两代载荷表示 · 维护界面</h2><span>单独维护某一代只改对应编解码模块；出片必经复读接线闸门</span></div>
+      <div id="editions-panel" aria-live="polite"><p class="idle">正在读取代际注册表…</p></div>
+    </section>
     <section id="cabinet" aria-labelledby="cabinet-heading">
       <div class="section-head"><h2 id="cabinet-heading">字片柜</h2><button type="button" id="refresh">刷新登记</button></div>
       <form data-action="fetch"><label class="grow">原件摘要<input id="receipt" minlength="64" maxlength="64" required autocomplete="off" spellcheck="false"></label><button>取回原件</button></form>

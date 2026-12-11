@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 from .assets import asset
 from .cabinet import Cabinet
+from .editions import catalog as edition_catalog
 from .examples import EXAMPLES, example
 from .faults import Refusal
 from .intake import request_json
@@ -68,6 +69,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if result := asset(route):
                 respond(self, 200, *result)
+            elif route == 'api/editions':
+                json_reply(self, 200, {"ok": True, "editions": edition_catalog()})
             elif route == 'api/examples':
                 json_reply(self, 200, {"ok": True, "examples": EXAMPLES})
             elif route and route.startswith('api/example/'):

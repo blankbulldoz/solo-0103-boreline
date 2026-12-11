@@ -172,8 +172,21 @@ WORKFLOWS = {action.__name__: action for action in
 
 def main():
     parser = ArgumentParser(description='复演孔列生产流程。')
-    parser.add_argument('workflow', nargs='?', choices=WORKFLOWS)
+    parser.add_argument('workflow', nargs='?',
+                        choices=list(WORKFLOWS) + ['maintain'])
     args = parser.parse_args()
+    if args.workflow == 'maintain':
+        from .maintenance import run_all
+        report = run_all()
+        observed = {name: {'ok': part['ok'],
+                           'failures': part.get('failures', []),
+                           'evidence': part.get('evidence')}
+                    for name, part in report.items()}
+        print(json.dumps({'workflow': 'maintain', 'observed': observed},
+                         ensure_ascii=False, indent=2))
+        if not all(part['ok'] for part in report.values()):
+            raise SystemExit(1)
+        return
     for action in ([args.workflow] if args.workflow else WORKFLOWS):
         with TemporaryDirectory(prefix='boreline-demo-') as directory:
             path = Path(directory) / 'cabinet.sqlite3'

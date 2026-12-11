@@ -10,7 +10,7 @@
 
 ## HTTP
 
-基址 `http://127.0.0.1:18743/boreline/`。`GET api/examples` 列出样片键，`GET api/example/<key>` 给出 `wire`。`GET api/cabinet` 返回最近登记件。以下操作均 `POST api/<操作>`，请求为 UTF-8 JSON 对象，固定内容长度，请求体至多 1 MiB，`left` 和 `right` 是标准 Base64 表示的字片原件。
+基址 `http://127.0.0.1:18743/boreline/`。`GET api/examples` 列出样片键，`GET api/example/<key>` 给出 `wire`。`GET api/cabinet` 返回最近登记件。`GET api/editions` 返回两代载荷表示的维护口径（代号、载荷约定、选择点、负责模块与复读闸门）。以下操作均 `POST api/<操作>`，请求为 UTF-8 JSON 对象，固定内容长度，请求体至多 1 MiB，`left` 和 `right` 是标准 Base64 表示的字片原件。
 
 | 操作 | 输入 | 结果 |
 |---|---|---|
@@ -28,3 +28,5 @@
 点亮集和实测集允许为空，各端单轮针号不得重复。每次 1 至 32 轮，点亮及实测合计至多 65,536 个针号。实测缺失或额外属于可解释读数，整个 HTTP 操作依然成功，`matches` 为假。
 
 成功包含 `ok: true`。拒绝包含 `ok: false`、机读 `code`、中文 `message`，有已知字节位置时返回 `offset`。按首部、尺寸、尾签、内层的顺序判断。双份操作先核左位，随后核右位，两片阶数不同拒绝。字片与域规则拒收为 422，找不到字片柜原件为 404，柜体错误为 503。登记前拒收的字节没有回执也不会写入柜内。
+
+制片类操作（`mint`、`cascade`、`reverse`、`recode`）在按所选代编码并封帧后，必须把成品完整复读且接线与目标相等；不等时返回 422、代码 `wiring_roundtrip`，响应不含 `wire`。这是代写片规则维护后保障复读接线的统一闸门，代际分派与维护边界见 [两代编解码维护手册](codec-maintenance.md)。

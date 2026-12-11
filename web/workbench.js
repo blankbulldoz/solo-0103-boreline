@@ -1,7 +1,7 @@
 import {request} from "./network.js";
 import {Slot} from "./slot.js";
 import {input} from "./operations.js";
-import {show, showRecent} from "./present.js";
+import {show, showRecent, showEditions} from "./present.js";
 import {saveArtifact} from "./artifact.js";
 
 const byId = id => document.getElementById(id);
@@ -56,6 +56,12 @@ try {
   left = new Slot(byId("left"), catalog.examples, changed);
   right = new Slot(byId("right"), catalog.examples, changed);
   await Promise.all([left.load("alpha"), right.load("beta"), refresh()]);
+  try {
+    const editions = await request("editions");
+    showEditions(byId("editions-panel"), editions.editions);
+  } catch (error) {
+    byId("editions-panel").textContent = `代际维护口径载入失败：${error.message}`;
+  }
   document.querySelectorAll("button[data-action],form[data-action]").forEach(control => {
     control.addEventListener(control.tagName === "FORM" ? "submit" : "click", event => {
       event.preventDefault(); run(control.dataset.action);

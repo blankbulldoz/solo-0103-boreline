@@ -24,4 +24,14 @@ python3 -m boreline.walkthrough
 
 单独复演可在命令后加 `mint`、`inspect`、`trace`、`compare`、`cascade`、`reverse`、`recode`、`shelve`、`fetch` 或 `bench`。命令起临时本机服务，对起始和边界输入检查可观测结果。仓内不含额外依赖，正式自动化测试延后。
 
-[字片格式及 HTTP 接口](docs/wire.md)
+两代编解码的维护界面（代际注册表、单代载荷模块、选择点、复读接线闸门、原件/接线两套验收口径）见 [两代编解码维护手册](docs/codec-maintenance.md)。维护复演包含同义两代折列片、大阶长环、有效尾签坏片的兼容性矩阵，环列写片误改事故的拦截演练，以及四路并发交错核验登记 96 次（P95 ≤ 150 ms、拒绝码/坐标/取回原件与整理前 golden 逐项一致）：
+
+```bash
+python3 -m boreline.maintenance all        # 或 python3 -m boreline.walkthrough maintain
+python3 -m boreline.maintenance drill       # 只跑“异接线出片必须被拦、直列照常”演练
+python3 -m boreline.maintenance stress      # 只跑四路 96 次并发与 P95/golden 裁决
+```
+
+运行中的工位也提供 `GET /boreline/api/editions` 与网页“两代载荷表示 · 维护界面”面板。
+
+[字片格式及 HTTP 接口](docs/wire.md) · [两代编解码维护手册](docs/codec-maintenance.md)
