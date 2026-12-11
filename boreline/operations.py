@@ -5,6 +5,7 @@ from .faults import Refusal
 from .intake import artifact_bytes
 from .model import Wiring
 from .pulse import bench
+from .reconnect import reconnect as propose
 from .reply import artifact_payload
 from .trace import follow
 
@@ -14,7 +15,7 @@ class Workbench:
         self.cabinet = cabinet
         self.actions = {name: getattr(self, name) for name in
                         ('mint', 'inspect', 'trace', 'compare', 'cascade', 'reverse', 'recode',
-                         'shelve', 'fetch', 'bench')}
+                         'shelve', 'fetch', 'bench', 'reconnect')}
 
     def run(self, action, data):
         return self.actions[action](data)
@@ -68,3 +69,9 @@ class Workbench:
     def bench(self, data):
         artifact = self.wire(data)
         return {"artifact": artifact.summary(), "bench": bench(artifact.wiring, data.get('rounds'))}
+
+    def reconnect(self, data):
+        source = self.wire(data)
+        result, report = propose(source, data)
+        made = make(result, data.get("version", source.version))
+        return {**artifact_payload(made), "source": source.summary(), "reconnect": report}

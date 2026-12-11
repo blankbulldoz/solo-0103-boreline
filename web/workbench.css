@@ -18,6 +18,8 @@ h1,h2,h3,p{margin:0} h1{font-size:1.7rem;margin-bottom:14px} h2{font-size:1.08re
 .slot-controls{align-items:center} label{display:grid;gap:4px;font-size:.82rem;min-width:0}
 .slot-controls label,.section-head label{display:flex;align-items:center;gap:8px}
 .controls>form,.control-group{margin-top:12px}.control-group{padding-top:12px;border-top:1px solid var(--line)}
+.hint{margin-top:8px;font-size:.76rem;line-height:1.45;color:var(--muted)}
+.reconnect input{font-size:.8rem}
 label.grow{flex:1;min-width:min(220px,100%)} .pulses label{flex:1;min-width:110px}
 button,input,select{font:inherit;padding:7px 10px;border:1px solid #a3b4a8;border-radius:4px;background:#fffdf7;color:var(--ink);max-width:100%}
 input{width:100%;font-family:var(--mono)}input[type=number]{width:7ch}.file-label{padding:7px 10px;border:1px dashed #82998c;border-radius:4px;cursor:pointer;position:relative}.file-label input{opacity:0;position:absolute;inset:0;cursor:pointer;max-width:100%;padding:0}

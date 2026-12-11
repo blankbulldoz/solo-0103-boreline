@@ -4,6 +4,9 @@ const labels = {
   comparison:"对照", same_bytes:"原件一致", same_wiring:"接线一致", rings:"相对错位环", moved:"移位针数",
   trace:"追针", side:"起始端", pin:"起始针", opposite:"对端针", bench:"点亮核对", matches:"符合预期",
   rounds:"分轮结果", round:"轮次", expected:"预期输出", missing:"缺失读数", extra:"额外读数",
+  reconnect:"改接", changed:"实际改针数", kept:"保持原接针数", changes:"实际改表",
+  conflict:"冲突见证", pins:"冲突针", ports:"准用口", open_ports:"空闲可用口",
+  blocked:"被占口与占用针", held_by:"占用针", shortage:"缺口数",
 };
 
 function rows(values) {

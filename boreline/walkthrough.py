@@ -166,8 +166,40 @@ def bench(client):
     return report
 
 
+def reconnect(client):
+    raw = client.wire('identity')  # 八针直通，原口即同号
+    # 针 0、1、2 强制成环，针 3..7 未列出而保持直通。
+    admit = {'0': [1], '1': [2], '2': [0]}
+    result = client.ok('reconnect', {'left': raw, 'admit': admit, 'version': 2})
+    report = result['reconnect']
+    expect(report['changed'], 3)
+    expect(report['moved'], 3)
+    expect(report['kept'], 5)
+    expect(report['changes'], [
+        {'pin': 0, 'from': 0, 'to': 1},
+        {'pin': 1, 'from': 1, 'to': 2},
+        {'pin': 2, 'from': 2, 'to': 0}])
+    # 改表逐针可对回原字片，成品通过完整核验且针 3 仍直通。
+    for row in report['changes']:
+        expect(client.ok('trace', {'left': raw, 'side': 'in', 'pin': row['pin']})
+               ['trace']['opposite'], row['from'])
+    client.ok('inspect', {'left': result['wire']})
+    expect(client.ok('trace', {'left': result['wire'], 'side': 'in', 'pin': 3})
+           ['trace']['opposite'], 3)
+    # 准用口无法交付：针 0 与针 2 争同一个空闲口，给出 Hall 见证。
+    refusal = client.reject('reconnect', {'left': raw, 'admit': {'0': [0], '2': [0]}},
+                            'no_delivery')
+    expect(sorted(refusal['conflict']['pins']), [0, 2])
+    expect(refusal['conflict']['shortage'] > 0, True)
+    client.reject('reconnect', {'left': raw, 'admit': {'0': []}}, 'admit_ports')
+    client.reject('reconnect', {'left': raw}, 'admit_shape')
+    return {'changed': report['changed'], 'moved': report['moved'],
+            'conflict': refusal['conflict']}
+
+
 WORKFLOWS = {action.__name__: action for action in
-             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench)}
+             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch,
+              bench, reconnect)}
 
 
 def main():

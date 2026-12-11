@@ -34,6 +34,7 @@
         </div>
         <section class="control-group"><h3>追针</h3><form data-action="trace"><label>起始端<select id="side"><option value="in">输入端</option><option value="out">输出端</option></select></label><label>针号<input id="pin" type="number" min="0" max="16383" required value="0"></label><button>追查</button></form></section>
         <section class="control-group"><h3>制片</h3><form data-action="mint"><label class="grow">按输入顺序填写输出针号<input id="pins" required value="[1,2,0,4,3,5,6,7]"></label><button>制片</button></form></section>
+        <section class="control-group"><h3>一次改接</h3><form data-action="reconnect" class="reconnect"><label class="grow">准用口表（针号字符串到输出口数组）<input id="admit" required spellcheck="false" value='{"0":[0,1],"1":[0,2]}'></label><button>提出改接</button></form><p class="hint">未列出的针保持原接法；成品取改动针数最少，并列时按输入针顺序取输出序列字典序最小者。无法交付时返回可复核的冲突针与占用口。</p></section>
         <section class="control-group"><h3>分轮点亮</h3><form data-action="bench" class="pulses"><label>点亮输入<input id="light" required value="[0,2]|[1,3]"></label><label>实测输出<input id="seen" required value="[0,1]|[2,4]"></label><button>核对读数</button></form></section>
       </section>
       <section class="results" aria-labelledby="result-heading">

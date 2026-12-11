@@ -2,7 +2,7 @@ import {rounds} from "./bench.js";
 
 const field = id => document.getElementById(id);
 const withRight = new Set(["compare", "cascade"]);
-const versioned = new Set(["mint", "cascade", "reverse", "recode"]);
+const versioned = new Set(["mint", "cascade", "reverse", "recode", "reconnect"]);
 
 export function input(action, left, right) {
   const data = {};
@@ -24,5 +24,9 @@ export function input(action, left, right) {
     data.side = field("side").value;
   }
   if (action === "bench") data.rounds = rounds(field("light").value, field("seen").value);
+  if (action === "reconnect") {
+    try { data.admit = JSON.parse(field("admit").value); }
+    catch { throw new Error("准用口表请填写为 JSON 对象，键为针号字符串、值为输出口数组。"); }
+  }
   return data;
 }
