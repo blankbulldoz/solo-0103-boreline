@@ -32,3 +32,24 @@ button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover,.file-labe
 #recent{margin-top:14px} #recent .receipt{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;font-family:var(--mono);font-size:.83rem;margin:5px 0}
 @media(max-width:780px){.bench-grid{grid-template-columns:1fr}.mast{gap:10px}.slot-controls{align-items:start;flex-direction:column}}
 @media(max-width:520px){main{padding:14px 10px}.slot-pair{grid-template-columns:1fr}.mast{padding-inline:12px;font-size:.83rem}.slot-controls{flex-direction:row;align-items:center}}
+
+.align-controls .align-toggle{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ink);cursor:pointer}
+.align-toggle input[type=checkbox]{width:auto;flex:none}
+.align-range{display:flex;align-items:end;gap:8px;margin-top:8px}
+.align-range label{min-width:0}
+.align-range .align-dash{color:var(--muted);font-size:.82rem;padding-bottom:8px}
+.align-hint{margin-top:8px;font-size:.78rem;line-height:1.5;color:var(--muted)}
+.align-verdict{margin-top:16px;padding:12px 14px;border:1px solid #5c756b;border-radius:8px;background:rgba(255,255,255,.045)}
+.align-verdict h3{color:#fbf2df;font-size:1rem;margin-bottom:6px}
+.align-verdict h4{color:#c2d9ca;font-size:.86rem;margin:12px 0 4px}
+.align-meta,.align-correction{font-size:.82rem;color:#cdded4;margin:2px 0}
+.align-scales{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.align-scale-label{font-size:.84rem;color:#c2d9ca}
+.offset-chip{font-family:var(--mono);font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid #88a99a;background:#16302c;color:#dff0e6}
+.offset-chip.is-best{background:#2f7a6b;border-color:#57a593;color:#fff}
+.offset-chip.is-tie{background:#4a3a1c;border-color:#c9963f;color:#ffda9a}
+.align-warning{margin:8px 0 2px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(240,185,110,.12);color:#ffda9a;font-size:.83rem;line-height:1.55;border-radius:0 6px 6px 0}
+.align-clean{color:#a9d8bd;font-size:.85rem;margin-top:4px}
+.ring-list{margin:6px 0 2px;padding-left:20px;display:grid;gap:3px}
+.ring-list code{font-family:var(--mono);color:#bfe3d2;font-size:.86rem}
+.align-verdict details summary{cursor:pointer;color:#dff0e6;font-size:.84rem}

@@ -1,5 +1,6 @@
 from .codec import make, verify
-from .compare import compare
+from .compare import (DEFAULT_OFFSET_HIGH, DEFAULT_OFFSET_LOW, compare,
+                      compare_aligned, extract_offset_spec)
 from .derive import cascade, recode, reverse
 from .faults import Refusal
 from .intake import artifact_bytes
@@ -13,8 +14,8 @@ class Workbench:
     def __init__(self, cabinet):
         self.cabinet = cabinet
         self.actions = {name: getattr(self, name) for name in
-                        ('mint', 'inspect', 'trace', 'compare', 'cascade', 'reverse', 'recode',
-                         'shelve', 'fetch', 'bench')}
+                        ('mint', 'inspect', 'trace', 'compare', 'align', 'cascade',
+                         'reverse', 'recode', 'shelve', 'fetch', 'bench')}
 
     def run(self, action, data):
         return self.actions[action](data)
@@ -42,7 +43,24 @@ class Workbench:
 
     def compare(self, data):
         left, right = self.wire(data), self.wire(data, 'right')
-        return {"left": left.summary(), "right": right.summary(), "comparison": compare(left, right)}
+        offsets = extract_offset_spec(data)
+        if offsets is None:
+            # 不填偏移的对照：严格沿用原有口径与响应结构。
+            return {"left": left.summary(), "right": right.summary(),
+                    "comparison": compare(left, right)}
+        comparison = compare_aligned(left, right, offsets)
+        return {"left": left.summary(), "right": right.summary(),
+                "comparison": comparison}
+
+    def align(self, data):
+        """刻度偏移搜索：未给范围时按工位约定的 -32..+32 候选执行。"""
+        left, right = self.wire(data), self.wire(data, 'right')
+        offsets = extract_offset_spec(data)
+        if offsets is None:
+            offsets = tuple(range(DEFAULT_OFFSET_LOW, DEFAULT_OFFSET_HIGH + 1))
+        comparison = compare_aligned(left, right, offsets)
+        return {"left": left.summary(), "right": right.summary(),
+                "comparison": comparison, "alignment": comparison["alignment"]}
 
     def cascade(self, data):
         left, right = self.wire(data), self.wire(data, 'right')
