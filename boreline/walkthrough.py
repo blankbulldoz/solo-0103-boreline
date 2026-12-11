@@ -73,7 +73,9 @@ def inspect(client):
     faults = {}
     for sample, code in [('magic', 'magic'), ('short', 'frame_size'), ('checksum', 'crc'),
                          ('inner', 'duplicate_pin'), ('integer', 'inner_short'), ('order', 'ring_order')]:
-        faults[sample] = client.reject('inspect', {'left': client.wire(sample)}, code)['offset']
+        refusal = client.reject('inspect', {'left': client.wire(sample)}, code)
+        faults[sample] = refusal['offset']
+        expect(refusal['slot'], 'left')
     expect(client.ok('inspect', {'left': client.wire('alpha')})['artifact'], a)
     return {'versions': [a['bytes'], b['bytes']], 'rejected_at': faults}
 
@@ -105,7 +107,11 @@ def cascade(client):
     second = client.ok('cascade', {'left': beta, 'right': alpha})
     expect(first['wire'] != second['wire'], True)
     refusal = client.reject('cascade', {'left': alpha, 'right': client.wire('inner')}, 'duplicate_pin')
+    expect(refusal['slot'], 'right')
     expect('wire' in refusal, False)
+    left_first = client.reject('cascade', {'left': client.wire('short'), 'right': client.wire('inner')},
+                               'frame_size')
+    expect(left_first['slot'], 'left')
     return {'canceled': blank['artifact'], 'ordered': first['parents']}
 
 
@@ -166,8 +172,21 @@ def bench(client):
     return report
 
 
+def handoff(client):
+    from .handoff import run
+    result = run(client)
+    expect(len(result["records"]) >= 16, True)
+    expect(result["drill"][2]["next_step"] != result["drill"][3]["next_step"], True)
+    expect(any(step["disposition"] == "先复验内层" for step in result["drill"]), True)
+    expect(any(row["code"] == "frame_limit" and row["offset"] == 131072
+               and row["disposition"] == "供片方重做" for row in result["records"]), True)
+    return {"records": len(result["records"]), "drill": len(result["drill"]),
+            "evidence_seconds": result["evidence_seconds"]}
+
+
 WORKFLOWS = {action.__name__: action for action in
-             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench)}
+             (mint, inspect, trace, compare, cascade, reverse, recode, shelve, fetch, bench,
+              handoff)}
 
 
 def main():

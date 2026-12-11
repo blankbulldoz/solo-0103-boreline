@@ -5,7 +5,8 @@ STATIC = {
     '': ('index.html', 'text/html; charset=utf-8'),
     'workbench.css': ('workbench.css', 'text/css; charset=utf-8'),
     **{name: (name, 'text/javascript; charset=utf-8') for name in
-       ('workbench.js', 'network.js', 'slot.js', 'present.js', 'artifact.js', 'bench.js', 'operations.js')},
+       ('workbench.js', 'network.js', 'slot.js', 'present.js', 'artifact.js', 'bench.js',
+        'operations.js', 'handoff.js')},
 }
 
 

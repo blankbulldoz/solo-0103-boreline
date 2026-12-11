@@ -25,7 +25,7 @@ class Workbench:
             return verify(artifact_bytes(data.get(name)))
         except Refusal as exc:
             label = {'left': '左位', 'right': '右位'}[name]
-            raise Refusal(exc.code, f"{label} · {exc}", exc.offset) from exc
+            raise Refusal(exc.code, f"{label} · {exc}", exc.offset, name) from exc
 
     def mint(self, data):
         if not isinstance(data.get("pins"), list):

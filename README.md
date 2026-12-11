@@ -22,6 +22,14 @@ python3 -m compileall -q boreline
 python3 -m boreline.walkthrough
 ```
 
-单独复演可在命令后加 `mint`、`inspect`、`trace`、`compare`、`cascade`、`reverse`、`recode`、`shelve`、`fetch` 或 `bench`。命令起临时本机服务，对起始和边界输入检查可观测结果。仓内不含额外依赖，正式自动化测试延后。
+单独复演可在命令后加 `mint`、`inspect`、`trace`、`compare`、`cascade`、`reverse`、`recode`、`shelve`、`fetch`、`bench` 或 `handoff`。命令起临时本机服务，对起始和边界输入检查可观测结果。仓内不含额外依赖，正式自动化测试延后。
 
-[字片格式及 HTTP 接口](docs/wire.md)
+[字片格式及 HTTP 接口](docs/wire.md) · [反馈兼容表与现场处置卡](docs/handoff.md)
+
+交接复演（真实本机服务、临时字片柜、全部合成请求合计 5 秒内）：
+
+```bash
+python3 -m boreline.handoff           # 复演并打印摘要
+python3 -m boreline.handoff --write   # 重写 docs/handoff-records.md
+python3 -m boreline.handoff --check   # 文档与实现不一致则失败
+```

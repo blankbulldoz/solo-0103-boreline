@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 from .assets import asset
 from .cabinet import Cabinet
+from .compat import document as compatibility, status_for
 from .examples import EXAMPLES, example
 from .faults import Refusal
 from .intake import request_json
@@ -70,6 +71,8 @@ class Handler(BaseHTTPRequestHandler):
                 respond(self, 200, *result)
             elif route == 'api/examples':
                 json_reply(self, 200, {"ok": True, "examples": EXAMPLES})
+            elif route == 'api/handoff':
+                json_reply(self, 200, {"ok": True, **compatibility()})
             elif route and route.startswith('api/example/'):
                 charset_key = route[len('api/example/'):]
                 json_reply(self, 200, {"ok": True, "wire": byte_payload(example(charset_key))})
@@ -79,7 +82,9 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.missing()
         except Refusal as exc:
-            json_reply(self, 404, exc.public())
+            # GET surfaces assets, examples and the cabinet list; its only
+            # refusal is an unknown sample key or a bad cabinet row.
+            json_reply(self, status_for(exc.code), exc.public())
         except sqlite3.Error:
             self.storage_error()
 
@@ -92,9 +97,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             result = app.run(route[4:], request_json(self))
         except Refusal as exc:
-            status = {"receipt_missing": 404, "cabinet_integrity": 503, "request_limit": 413,
-                      "request_length": 400, "request_json": 400, "request_timeout": 408}
-            json_reply(self, status.get(exc.code, 422), exc.public())
+            json_reply(self, status_for(exc.code), exc.public())
         except sqlite3.Error:
             self.storage_error()
         else:

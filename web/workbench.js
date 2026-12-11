@@ -3,10 +3,11 @@ import {Slot} from "./slot.js";
 import {input} from "./operations.js";
 import {show, showRecent} from "./present.js";
 import {saveArtifact} from "./artifact.js";
+import {card, failure, success} from "./handoff.js";
 
 const byId = id => document.getElementById(id);
 const state = byId("state"), result = byId("result"), tools = byId("artifact-buttons"), recent = byId("recent");
-let current, product, left, right;
+let current, product, left, right, handling;
 
 function status(message, error = false) {
   state.value = message;
@@ -42,10 +43,12 @@ async function run(action) {
     status("已完成");
     if (response.wire) { product = response; tools.hidden = false; }
     if (action === "shelve") { byId("receipt").value = response.stored.receipt; await refresh(); }
+    handling?.show(success(action));
   } catch (error) {
     if (current !== controller) return;
     status("已拒绝", true);
     result.textContent = error.message;
+    handling?.show(failure(error, action));
   } finally {
     if (current === controller) current = undefined;
   }
@@ -56,6 +59,7 @@ try {
   left = new Slot(byId("left"), catalog.examples, changed);
   right = new Slot(byId("right"), catalog.examples, changed);
   await Promise.all([left.load("alpha"), right.load("beta"), refresh()]);
+  handling = await card(byId("result").parentElement);
   document.querySelectorAll("button[data-action],form[data-action]").forEach(control => {
     control.addEventListener(control.tagName === "FORM" ? "submit" : "click", event => {
       event.preventDefault(); run(control.dataset.action);

@@ -32,3 +32,9 @@ button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover,.file-labe
 #recent{margin-top:14px} #recent .receipt{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere;font-family:var(--mono);font-size:.83rem;margin:5px 0}
 @media(max-width:780px){.bench-grid{grid-template-columns:1fr}.mast{gap:10px}.slot-controls{align-items:start;flex-direction:column}}
 @media(max-width:520px){main{padding:14px 10px}.slot-pair{grid-template-columns:1fr}.mast{padding-inline:12px;font-size:.83rem}.slot-controls{flex-direction:row;align-items:center}}
+
+.card { margin-top: 12px; padding: 12px; border: 1px solid var(--line, #cdd3d8); border-radius: 6px; }
+.card h3 { margin: 0 0 6px; font-size: 1rem; }
+.card-table { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; }
+.card-table dt { font-weight: 600; }
+.card-table dd { margin: 0; overflow-wrap: anywhere; }
